@@ -212,7 +212,7 @@ export async function setup(THREE, { renderer, W, H }) {
       const k = t * 7; out.set(0.52 + 0.03 * Math.sin(k), 0.012 + 0.006 * Math.abs(Math.sin(k * 1.3)), 0.5 + 0.02 * Math.cos(k * 0.8)); return;
     }
     if (t < T.lift) { // cupped in Pip's hands, in front of the chest lamp
-      const hp = V(pipX(t) + 0.0, 0.53 + 0.04 * smt(t, T.scoop, T.hold), 0.27); out.copy(hp); out.y += 0.01 * Math.sin(t * 3); return;
+      const k0 = ease(smt(t, T.scoop - 0.6, T.scoop + 0.4)); const hp = V(lerp(0.52, pipX(t), k0), lerp(0.03, 0.5 + 0.03 * smt(t, T.scoop, T.hold), k0), lerp(0.5, 0.6, k0)); out.copy(hp); out.y += 0.01 * Math.sin(t * 3); return;
     }
     if (t < T.pour) { // rises, circles once, flies up into the clouds
       const k = (t - T.lift) / (T.gone - T.lift); const a = k * 5.2;
@@ -287,17 +287,17 @@ export async function setup(THREE, { renderer, W, H }) {
     const reach = smt(t, T.kneel - 0.2, T.scoop) * (1 - smt(t, T.scoop, T.hold));
     const cup = smt(t, T.scoop - 0.3, T.hold) * (1 - smt(t, T.lift - 0.3, T.lift + 0.4));
     ax = lerp(ax, -1.1, reach); bx = lerp(bx, -1.1, reach);
-    ax = lerp(ax, -1.35, cup); bx = lerp(bx, -1.35, cup); az = lerp(az, 0.55, cup);
+    ax = lerp(ax, -1.2, cup); bx = lerp(bx, -1.2, cup); az = lerp(az, 0.15, cup);
     const joy = smt(t, T.wake, T.wake + 0.5) * (1 - smt(t, T.city + 0.8, T.sit));
     ax = lerp(ax, -2.6 + 0.2 * Math.sin(t * 8), joy); bx = lerp(bx, -2.6 + 0.2 * Math.sin(t * 8 + 1), joy); az = lerp(az, -0.25, joy);
     const rest = smt(t, T.sit - 0.4, T.sit + 0.8); ax = lerp(ax, -0.6, rest); bx = lerp(bx, -0.9, rest); az = lerp(az, 0.3, rest);
     ax += slump * 0.2; bx += slump * 0.2;
-    arms[0].rotation.set(ax, 0, -az - tired * 0.1); arms[1].rotation.set(bx, 0, az + tired * 0.1);
+    const inward = cup * 0.75 + reach * 0.25; arms[0].rotation.set(ax, 0, -az - tired * 0.1 + inward * 1.5); arms[1].rotation.set(bx, 0, az + tired * 0.1 - inward * 1.5);
     // eyes: blink, dim with the battery, crescent-happy at the end
     const blink = [3.1, 6.2, 9.4, 12.9, 21.6, 27.9, 33.2].some(b => t > b && t < b + 0.14) ? 0.12 : 1;
     const eyeOn = t < T.out ? 0.35 + 0.65 * cl(lv / 0.4) : smt(t, T.hit + 0.4, T.wake + 0.2);
     eyes.forEach(e => { e.scale.set(1, blink * (0.25 + 0.75 * eyeOn) * (t > T.sit + 0.5 ? 0.55 : 1), 1); });
-    eyeMat.color.setRGB(0.56 * eyeOn + 0.02, 0.95 * eyeOn + 0.02, eyeOn + 0.03);
+    eyeMat.color.setRGB(0.25 * eyeOn + 0.02, 0.85 * eyeOn + 0.02, 1.0 * eyeOn + 0.03);
     eyeLight.intensity = 0.04 * eyeOn;
     lampMat.emissiveIntensity = 0.02 + lv * 2.4; lampLight.intensity = lv * 0.35;
     antBulbMat.emissiveIntensity = 0.3 + lv * 2.2 * (0.6 + 0.4 * Math.sin(t * 2.5));

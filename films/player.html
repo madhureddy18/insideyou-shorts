@@ -16,7 +16,11 @@ document.body.appendChild(renderer.domElement);
 const mod = await import(`./${q.get('film')}/film.js`);
 const film = await mod.setup(THREE, { renderer, W, H });
 window.FILM_DURATION = film.duration;
-window.frameAt = t => { film.render(t); return renderer.domElement.toDataURL('image/jpeg', 0.96); };
+const hud = document.createElement('canvas'); hud.width = W; hud.height = H; const hx = hud.getContext('2d');
+window.frameAt = t => { film.render(t);
+  if (!film.hud) return renderer.domElement.toDataURL('image/jpeg', 0.96);
+  hx.clearRect(0, 0, W, H); hx.drawImage(renderer.domElement, 0, 0); film.hud(hx, t, W, H); return hud.toDataURL('image/jpeg', 0.96); };
+if (document.fonts) await document.fonts.ready;
 window.FILM_READY = true;
 </script>
 </body></html>

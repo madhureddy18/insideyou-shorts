@@ -10,6 +10,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
     "three": "^0.160.0"
   }
 }
