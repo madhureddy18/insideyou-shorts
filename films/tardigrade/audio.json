@@ -4,56 +4,50 @@
   {
    "file": "n01.wav",
    "voice": "Charon",
-   "style": "Narrate like a gripping nature documentary, warm and full of awe, unhurried",
+   "style": "Say in a gripping nature-documentary voice, warm and full of awe",
    "text": "This is the toughest animal on Earth. And it's barely half a millimetre long."
   },
   {
    "file": "n02.wav",
    "voice": "Charon",
-   "style": "Narrate like a gripping nature documentary, building suspense, with a small pause before the last words",
+   "style": "Say with building suspense, pausing before the last words",
    "text": "Freeze it to minus two hundred and seventy-two degrees... and it survives."
   },
   {
    "file": "n03.wav",
    "voice": "Charon",
-   "style": "Narrate like a gripping nature documentary, quick and a little amused",
+   "style": "Say quickly, a little amused",
    "text": "Heat it to a hundred and fifty. Still alive."
   },
   {
    "file": "n04.wav",
    "voice": "Charon",
-   "style": "Narrate like a gripping nature documentary, rising wonder",
+   "style": "Say with rising wonder",
    "text": "In two thousand seven, scientists sent three thousand of them into space. No air. No suit. And many came back alive."
   },
   {
    "file": "n05.wav",
    "voice": "Charon",
-   "style": "Narrate like a gripping nature documentary, softer and secretive, slowing down at the end",
+   "style": "Say softly, like a secret, slowing at the end",
    "text": "Its secret? When life gets hard, it dries itself out, curls into a tiny ball called a tun... and waits."
   },
   {
    "file": "n06.wav",
    "voice": "Charon",
-   "style": "Narrate like a gripping nature documentary, gentle then delighted",
+   "style": "Say gently, then delighted",
    "text": "One drop of water... and it wakes right up."
   },
   {
    "file": "n07.wav",
    "voice": "Charon",
-   "style": "Narrate like a gripping nature documentary, matter-of-fact amazement",
+   "style": "Say with matter-of-fact amazement",
    "text": "Two of them were frozen in nineteen eighty-three. Scientists woke them up thirty-two years later."
   },
   {
    "file": "n08.wav",
    "voice": "Charon",
-   "style": "Narrate like a gripping nature documentary, warm with a playful final beat",
+   "style": "Say warmly, with a playful last beat",
    "text": "Meet the tardigrade. It's probably living in the moss outside your home. Right now."
-  }
- ],
- "music": [
-  {
-   "file": "score.wav",
-   "prompt": "Instrumental only, no vocals. A 60-second nature documentary score full of curiosity and wonder: playful pizzicato strings and soft marimba over warm pads, light percussion, tempo 96 BPM, gentle build in the middle, a bright uplifting lift near the end, then a soft warm resolve. Mixed to sit under a narrator's voice."
   }
  ]
 }
