@@ -1,0 +1,57 @@
+{
+ "tts_candidates": [
+  "gemini-2.5-flash-preview-tts",
+  "gemini-2.5-pro-preview-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "jobs": [
+  {
+   "file": "n01.wav",
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
+  },
+  {
+   "file": "n02.wav",
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
+  },
+  {
+   "file": "n03.wav",
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
+  },
+  {
+   "file": "n04.wav",
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
+  },
+  {
+   "file": "n05.wav",
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
+  },
+  {
+   "file": "n06.wav",
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
+  },
+  {
+   "file": "n07.wav",
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
+  },
+  {
+   "file": "n08.wav",
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
+  }
+ ],
+ "music": [
+  {
+   "file": "score.wav",
+   "error": "lyria-3-clip-preview: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exc"
+  }
+ ]
+}
