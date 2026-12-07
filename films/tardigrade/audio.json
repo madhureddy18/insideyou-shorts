@@ -1,0 +1,11 @@
+{"tts_model": "auto",
+ "jobs": [
+  {"file": "n01.wav", "voice": "Charon", "style": "Narrate like a gripping nature documentary, warm and full of awe, unhurried", "text": "This is the toughest animal on Earth. And it's barely half a millimetre long."},
+  {"file": "n02.wav", "voice": "Charon", "style": "Narrate like a gripping nature documentary, building suspense, with a small pause before the last words", "text": "Freeze it to minus two hundred and seventy-two degrees... and it survives."},
+  {"file": "n03.wav", "voice": "Charon", "style": "Narrate like a gripping nature documentary, quick and a little amused", "text": "Heat it to a hundred and fifty. Still alive."},
+  {"file": "n04.wav", "voice": "Charon", "style": "Narrate like a gripping nature documentary, rising wonder", "text": "In two thousand seven, scientists sent three thousand of them into space. No air. No suit. And many came back alive."},
+  {"file": "n05.wav", "voice": "Charon", "style": "Narrate like a gripping nature documentary, softer and secretive, slowing down at the end", "text": "Its secret? When life gets hard, it dries itself out, curls into a tiny ball called a tun... and waits."},
+  {"file": "n06.wav", "voice": "Charon", "style": "Narrate like a gripping nature documentary, gentle then delighted", "text": "One drop of water... and it wakes right up."},
+  {"file": "n07.wav", "voice": "Charon", "style": "Narrate like a gripping nature documentary, matter-of-fact amazement", "text": "Two of them were frozen in nineteen eighty-three. Scientists woke them up thirty-two years later."},
+  {"file": "n08.wav", "voice": "Charon", "style": "Narrate like a gripping nature documentary, warm with a playful final beat", "text": "Meet the tardigrade. It's probably living in the moss outside your home. Right now."}
+ ]}
