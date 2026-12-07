@@ -1,0 +1,33 @@
+name: gemini-audio
+
+# Makes film narration with the Gemini API (secret GEMINI_API_KEY) and commits the WAVs back to the branch.
+on:
+  workflow_dispatch:
+    inputs:
+      branch: { description: "Branch with the film", default: "films" }
+      config: { description: "audio.json path", default: "films/pilot/audio.json" }
+      out: { description: "Output folder", default: "films/pilot/audio" }
+
+permissions:
+  contents: write
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.branch }}" }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: _tools, sparse-checkout: films/tools }
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 _tools/films/tools/gemini_audio.py "${{ inputs.config }}" "${{ inputs.out }}"
+      - if: always()
+        run: |
+          rm -rf _tools
+          git config user.name "films-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "${{ inputs.out }}" || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "gemini audio ${{ github.run_id }}"
+          for i in 1 2 3; do git pull --rebase -q origin "${{ inputs.branch }}" && git push -q origin HEAD:"${{ inputs.branch }}" && break; sleep 5; done
