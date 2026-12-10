@@ -46,9 +46,12 @@ about 55–70 words per 30 s reel. The narrator stops at the speed drop; real ti
 - [ ] A village becoming a city over 50 years
 - [ ] A theme-park roller coaster, first track to first scream
 
-## Posting times
-Current site slots (8:00 AM / 7:30 PM IST) hit US/Europe in the middle of the night.
-For this audience use **11:30 PM IST** (≈ 1 PM New York / 7 PM Central Europe) and **5:30 AM IST** (≈ 7 PM New York).
+## Posting rhythm
+No fixed count. Baseline **1 reel a day**; add a second on days when an extra reel is ready
+(seasonal ones, a strong series). Quality over volume — a skipped day beats a weak reel.
+Main slot: **11:30 PM IST** (≈ 1 PM New York / 7 PM Central Europe). Extra slot when there is one:
+**5:30 AM IST** (≈ 7 PM New York). The current site slots (8:00 AM / 7:30 PM IST) hit US/Europe at night.
+The list above is a starting bank, not a cap: new topics get added as we go.
 
 ## Hashtags (pick 5)
 #tiltshift #miniature #timelapse #3danimation #satisfying #howitworks #tinyworld #oddlysatisfying
