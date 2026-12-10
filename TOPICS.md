@@ -1,13 +1,13 @@
 # @ifversefilms — topic bank
 
-Style: **Tilt-Shift Miniature** (lemo-opuscar `tilt-shift`). Real-looking Indian places seen from high above,
+Style: **Tilt-Shift Miniature** (lemo-opuscar `tilt-shift`). Real-looking busy places seen from high above,
 time-lapse, toy-like. Rule from the style: no real landmarks, brands or logos — show the *kind* of place
-(an Indian junction, an old-city bazaar), never a named one.
+(a railway junction, an old-city bazaar), never a named one. No country names on screen or in titles.
 
 Every reel: busy system in time-lapse → **speed drop to real time** on one tiny human moment → end.
 Slots: 8:00 AM = series 1 · 7:30 PM = series 2 · series 3 twice a week.
 
-## 1. How India runs, tiny (morning)
+## 1. How the world runs, tiny (morning)
 - [x] How a railway junction moves 1 lakh people a day (kid waving from a train window)
 - [ ] How a toll plaza clears 10,000 cars a day (one bike sneaking through the side)
 - [ ] How a sabzi mandi works from 3 AM to sunrise (a vendor's first sale)
@@ -20,7 +20,7 @@ Slots: 8:00 AM = series 1 · 7:30 PM = series 2 · series 3 twice a week.
 - [ ] How a milk route reaches 10,000 homes before 6 AM (a packet on a doorstep)
 
 ## 2. One day in 30 seconds (evening)
-- [ ] A big fat Indian wedding: empty ground → tent → baraat → last guest (father alone after)
+- [ ] A big fat wedding: empty ground → tent → baraat → last guest (father alone after)
 - [ ] Diwali night on one street (long-exposure trails, one kid's sparkler)
 - [ ] Ganesh visarjan: the crowd gathers and empties (one small idol carried by a kid)
 - [ ] Monsoon hits a city street (an auto pushing through the water)
