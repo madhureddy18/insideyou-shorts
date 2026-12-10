@@ -1,31 +1,23 @@
-# Verse Films — reel scheduler
+# Verse Films Studio
 
-Posts 3D and miniature reels to Instagram (@ifversefilms) automatically, twice a day:
-**8:00 AM and 7:30 PM IST** (GitHub Actions, free). YouTube comes later.
+Your free website for posting 3D and miniature Reels to **@ifversefilms**:
+**https://madhureddy18.github.io/insideyou-shorts/**
 
-The old Zack-D Shorts pipeline and InsideYou Studio app are in `archive/`.
+- Add a video on the site (or Claude drops one in `queue/`), set caption + up to 5 hashtags, then **Post now** or **Schedule**.
+- **Next free slot** fills the next open 8:00 AM / 7:30 PM (IST) time, so two a day go out without clashes.
+- Nothing posts unless you schedule it or press Post now. Scheduled Reels go out within ~1–2 minutes of their time.
+- ✂️ **Cut video** trims a queued video (runs on GitHub Actions, ~1–2 min). **Undo cut** brings back the original.
+- Posted Reels show under "Posted" with an Instagram link (`posted.json`).
 
-## Add a video
-Upload into `queue/` (GitHub website: open `queue/` > Add file > Upload files):
+How it works: the site saves videos into `queue/` in this repo; GitHub Actions posts them with the official
+Instagram API (`post.yml` → `post.py`). `wait.yml` holds the schedule so posts go out on time. Free, no servers.
 
-```
-queue/001-tiny-kitchen.mp4
-queue/001-tiny-kitchen.txt     <- caption + hashtags (optional, same name)
-```
+## Secrets (Settings → Secrets and variables → Actions)
+- `IG_TOKEN` – the @ifversefilms Instagram token.
+- `GH_PAT` – fine-grained GitHub token for this repo with *Secrets: Read and write*; `refresh-ig-token.yml` uses it
+  every Monday to keep IG_TOKEN alive.
 
-Videos go out in filename order, so number them (`001-`, `002-`...). Each slot posts one video.
-After posting, the files leave `queue/` and a line is added to `posted/log.csv`.
-If a post fails, the video stays and is retried at the next slot (GitHub emails you about the failure).
-Keep each MP4 under 100 MB (GitHub's file limit). Instagram wants 9:16, 3–90 s.
+The website asks for a fine-grained GitHub token for this repo with **Contents** and **Actions** = *Read and write*
+(saved only in your browser).
 
-## One-time setup
-1. **IG_TOKEN** — In the Meta developer app (Instagram product > API setup with Instagram login),
-   generate an access token for @ifversefilms (professional account). Add it in this repo:
-   Settings > Secrets and variables > Actions > New repository secret > `IG_TOKEN`.
-2. **GH_PAT** (keeps the token alive) — github.com/settings/personal-access-tokens > fine-grained,
-   only this repo, permission "Secrets: Read and write". Save it as secret `GH_PAT`.
-   `refresh-ig-token` then renews IG_TOKEN every Monday.
-3. Test: Actions > post-reels > Run workflow (tick "dry run" first, then run it for real).
-
-## Note
-This repo is public, so anything in `queue/` can be seen before it's posted.
+The repo is public because Instagram downloads videos from a public link. Old Zack-D pipeline: `archive/`.
