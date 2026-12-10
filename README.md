@@ -1,29 +1,31 @@
-# InsideYou Shorts
+# Verse Films — reel scheduler
 
-Zack D-style 3D explainer Shorts generator: Gemini script + fact-check, Nano Banana images with a consistent cast,
-Gemini Omni image-to-video, narration, word-by-word captions, hook title, sound design, -14 LUFS.
+Posts 3D and miniature reels to Instagram (@ifversefilms) automatically, twice a day:
+**8:00 AM and 7:30 PM IST** (GitHub Actions, free). YouTube comes later.
 
-- `make_short.py`: the whole pipeline. The Kaggle notebook downloads and runs this file on every run.
-- `insideyou_shorts.ipynb`: the slim Kaggle notebook (settings + loader). Import once.
+The old Zack-D Shorts pipeline and InsideYou Studio app are in `archive/`.
 
-Kaggle secrets: `VERTEX_API_KEY`, `GCP_SA_KEY`, `GITHUB_TOKEN` (fine-grained, Contents read-only on this repo),
-optional `KAGGLE_USERNAME` + `KAGGLE_KEY` for permanent brand files.
+## Add a video
+Upload into `queue/` (GitHub website: open `queue/` > Add file > Upload files):
 
-## InsideYou Studio (web app)
-
-A phone-friendly app for the same pipeline, running on Cloud Run in your GCP project:
-pick a topic → review/edit the script → review images (tap to redo) → animate → download.
-Heavy steps run as Cloud Run Job executions, so you can close the page while it works.
-No API keys or JSON key files: the app's own service account talks to Gemini.
-
-**Deploy / update** (in Google Cloud Shell):
 ```
-git clone https://github.com/madhureddy18/insideyou-shorts && cd insideyou-shorts
-bash deploy.sh
+queue/001-tiny-kitchen.mp4
+queue/001-tiny-kitchen.txt     <- caption + hashtags (optional, same name)
 ```
-Re-run `git pull && bash deploy.sh` to update.
 
-Local test without spending credits: `FAKE_AI=1 APP_PASSWORD=test uvicorn app.main:app --port 8080`
+Videos go out in filename order, so number them (`001-`, `002-`...). Each slot posts one video.
+After posting, the files leave `queue/` and a line is added to `posted/log.csv`.
+If a post fails, the video stays and is retried at the next slot (GitHub emails you about the failure).
+Keep each MP4 under 100 MB (GitHub's file limit). Instagram wants 9:16, 3–90 s.
 
-## Credits
-Title-scoring rules in `app/seo.py` are adapted from [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) by Jake Schincariol (MIT License).
+## One-time setup
+1. **IG_TOKEN** — In the Meta developer app (Instagram product > API setup with Instagram login),
+   generate an access token for @ifversefilms (professional account). Add it in this repo:
+   Settings > Secrets and variables > Actions > New repository secret > `IG_TOKEN`.
+2. **GH_PAT** (keeps the token alive) — github.com/settings/personal-access-tokens > fine-grained,
+   only this repo, permission "Secrets: Read and write". Save it as secret `GH_PAT`.
+   `refresh-ig-token` then renews IG_TOKEN every Monday.
+3. Test: Actions > post-reels > Run workflow (tick "dry run" first, then run it for real).
+
+## Note
+This repo is public, so anything in `queue/` can be seen before it's posted.
