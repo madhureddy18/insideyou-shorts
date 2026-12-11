@@ -74,8 +74,8 @@ function toast(m, ms=3000){ const t=$("#toast"); t.textContent=m; t.style.displa
 const fmt = iso => { try { return new Date(iso).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}); } catch(e){ return iso; } };
 const toInput = iso => new Date(new Date(iso).getTime() + 330*60000).toISOString().slice(0,16);
 const fromInput = v => v ? v + ":00+05:30" : null;
-const SLOTS = [[8, 0], [19, 30]];   // daily posting times, India time
-function nextSlot(skipId){
+const MAIN = [[23, 30]], EXTRA = [[5, 30]];   // India time: 11:30 PM ≈ 1 PM New York / 7 PM Europe; 5:30 AM ≈ 7 PM New York
+function nextSlot(skipId, SLOTS = MAIN){
   const taken = new Set((DATA?.items || []).filter(m => m.at && m.id !== skipId).map(m => new Date(m.at).getTime()));
   const ist = new Date(Date.now() + 330*60000), now = Date.now();
   for (let d = 0; d < 60; d++) for (const [h, mi] of SLOTS) {
@@ -84,7 +84,7 @@ function nextSlot(skipId){
   }
   return null;
 }
-const slotBtn = (inputId, skipId) => `<button type="button" class="ghost" onclick="const s=nextSlot('${skipId||""}'); if(s) document.getElementById('${inputId}').value=toInput(s)">Next free slot (8:00 AM / 7:30 PM)</button>`;
+const slotBtn = (inputId, skipId) => `<button type="button" class="ghost" onclick="const s=nextSlot('${skipId||""}'); if(s) document.getElementById('${inputId}').value=toInput(s)">Next free slot (11:30 PM)</button> <button type="button" class="ghost" onclick="const s=nextSlot('${skipId||""}', EXTRA); if(s) document.getElementById('${inputId}').value=toInput(s)">Extra slot (5:30 AM)</button>`;
 const b64 = s => btoa(unescape(encodeURIComponent(s)));
 
 async function gh(path, opts={}){

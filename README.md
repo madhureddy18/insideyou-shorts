@@ -4,7 +4,7 @@ Your free website for posting 3D and miniature Reels to **@ifversefilms**:
 **https://madhureddy18.github.io/insideyou-shorts/**
 
 - Add a video on the site (or Claude drops one in `queue/`), set caption + up to 5 hashtags, then **Post now** or **Schedule**.
-- **Next free slot** fills the next open 8:00 AM / 7:30 PM (IST) time, so two a day go out without clashes.
+- **Next free slot** fills the next open 11:30 PM (IST) time (≈ 1 PM New York / 7 PM Europe); **Extra slot** picks the next free 5:30 AM for a second reel.
 - Nothing posts unless you schedule it or press Post now. Scheduled Reels go out within ~1–2 minutes of their time.
 - ✂️ **Cut video** trims a queued video (runs on GitHub Actions, ~1–2 min). **Undo cut** brings back the original.
 - Posted Reels show under "Posted" with an Instagram link (`posted.json`).
