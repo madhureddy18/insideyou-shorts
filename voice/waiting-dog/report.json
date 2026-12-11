@@ -34,13 +34,18 @@
   },
   {
    "file": "n06.wav",
-   "model": "gemini-3.1-flash-tts-preview",
-   "mime": "audio/l16; rate=24000; channels=1"
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
   },
   {
    "file": "n07.wav",
-   "model": "gemini-3.1-flash-tts-preview",
-   "mime": "audio/l16; rate=24000; channels=1"
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
+  },
+  {
+   "file": "n08.wav",
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
   }
  ],
  "music": []
