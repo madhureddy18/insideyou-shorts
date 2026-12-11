@@ -1,0 +1,47 @@
+{
+ "tts_model": "auto",
+ "jobs": [
+  {
+   "file": "n01.wav",
+   "voice": "Charon",
+   "text": "Every evening, this dog walked to the train station… to meet his owner, coming home from work.",
+   "style": "Read like a warm, gentle nature-documentary narrator telling a true story. Unhurried, intimate, a little emotional, never dramatic"
+  },
+  {
+   "file": "n02.wav",
+   "voice": "Charon",
+   "text": "Then one day… his owner never came back.",
+   "style": "Read like a warm, gentle nature-documentary narrator telling a true story. Unhurried, intimate, a little emotional, never dramatic"
+  },
+  {
+   "file": "n03.wav",
+   "voice": "Charon",
+   "text": "The dog came back the next day. And the next.",
+   "style": "Read like a warm, gentle nature-documentary narrator telling a true story. Unhurried, intimate, a little emotional, never dramatic"
+  },
+  {
+   "file": "n04.wav",
+   "voice": "Charon",
+   "text": "For nine years… and nine months.",
+   "style": "Read like a warm, gentle nature-documentary narrator telling a true story. Unhurried, intimate, a little emotional, never dramatic"
+  },
+  {
+   "file": "n05.wav",
+   "voice": "Charon",
+   "text": "Commuters started saving him food. Strangers sat with him.",
+   "style": "Read like a warm, gentle nature-documentary narrator telling a true story. Unhurried, intimate, a little emotional, never dramatic"
+  },
+  {
+   "file": "n06.wav",
+   "voice": "Charon",
+   "text": "People even built a bronze statue of him at that station… and he came to see it unveiled.",
+   "style": "Read like a warm, gentle nature-documentary narrator telling a true story. Unhurried, intimate, a little emotional, never dramatic"
+  },
+  {
+   "file": "n07.wav",
+   "voice": "Charon",
+   "text": "It's still there today. Still waiting.",
+   "style": "Read like a warm, gentle nature-documentary narrator telling a true story. Unhurried, intimate, a little emotional, never dramatic"
+  }
+ ]
+}
