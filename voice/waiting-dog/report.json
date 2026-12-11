@@ -9,31 +9,38 @@
  "jobs": [
   {
    "file": "n01.wav",
-   "error": "gemini-3.8-flash-lite-tts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
   },
   {
    "file": "n02.wav",
-   "error": "gemini-3.8-flash-lite-tts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
   },
   {
    "file": "n03.wav",
-   "error": "gemini-3.8-flash-lite-tts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
   },
   {
    "file": "n04.wav",
-   "error": "gemini-3.8-flash-lite-tts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
   },
   {
    "file": "n05.wav",
-   "error": "gemini-3.8-flash-lite-tts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
   },
   {
    "file": "n06.wav",
-   "error": "gemini-3.8-flash-lite-tts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
   },
   {
    "file": "n07.wav",
-   "error": "gemini-3.8-flash-lite-tts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav"
   }
  ],
  "music": []
