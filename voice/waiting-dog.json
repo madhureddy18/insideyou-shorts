@@ -1,5 +1,6 @@
 {
  "tts_model": "auto",
+ "retry": 4,
  "jobs": [
   {
    "file": "n01.wav",
@@ -9,7 +10,7 @@
   {
    "file": "n02.wav",
    "voice": "Charon",
-   "text": "Then one day… his owner never came back."
+   "text": "Then one day, his owner died at work… and never came back."
   },
   {
    "file": "n03.wav",
@@ -29,13 +30,17 @@
   {
    "file": "n06.wav",
    "voice": "Charon",
-   "text": "People even built a bronze statue of him at that station… and he came to see it unveiled."
+   "text": "He kept coming back… until his very last day."
   },
   {
    "file": "n07.wav",
    "voice": "Charon",
-   "text": "It's still there today. Still waiting."
+   "text": "Before he died, people built a statue of him on the spot where he waited… and he was there to see it unveiled."
+  },
+  {
+   "file": "n08.wav",
+   "voice": "Charon",
+   "text": "It still stands at that station today. Still waiting."
   }
- ],
- "retry": 3
+ ]
 }
