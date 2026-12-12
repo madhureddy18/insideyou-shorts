@@ -4,7 +4,7 @@
   {
    "file": "n01.wav",
    "voice": "Charon",
-   "text": "This plane lost both engines… three minutes after takeoff."
+   "text": "This plane lost both engines… two minutes after takeoff."
   },
   {
    "file": "n02.wav",
@@ -29,7 +29,7 @@
   {
    "file": "n06.wav",
    "voice": "Charon",
-   "text": "So he told the tower: we're going into the river."
+   "text": "So he told air traffic control: we're going into the river."
   },
   {
    "file": "n07.wav",
