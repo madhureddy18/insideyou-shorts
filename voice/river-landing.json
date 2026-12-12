@@ -1,0 +1,45 @@
+{
+ "tts_model": "auto",
+ "jobs": [
+  {
+   "file": "n01.wav",
+   "voice": "Charon",
+   "text": "This plane lost both engines… three minutes after takeoff."
+  },
+  {
+   "file": "n02.wav",
+   "voice": "Charon",
+   "text": "It flew straight into a flock of geese. Both engines, gone. The cockpit went quiet."
+  },
+  {
+   "file": "n03.wav",
+   "voice": "Charon",
+   "text": "The captain had two hundred and eight seconds to decide."
+  },
+  {
+   "file": "n04.wav",
+   "voice": "Charon",
+   "text": "Turn back to the airport? Too far. Another runway? Too far."
+  },
+  {
+   "file": "n05.wav",
+   "voice": "Charon",
+   "text": "Below him… an ice-cold river, in the middle of a city of millions."
+  },
+  {
+   "file": "n06.wav",
+   "voice": "Charon",
+   "text": "So he told the tower: we're going into the river."
+  },
+  {
+   "file": "n07.wav",
+   "voice": "Charon",
+   "text": "This is the captain. Brace for impact."
+  },
+  {
+   "file": "n08.wav",
+   "voice": "Charon",
+   "text": "What happened next… in part two."
+  }
+ ]
+}
