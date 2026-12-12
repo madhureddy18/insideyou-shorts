@@ -1,0 +1,50 @@
+{
+ "tts_model": "auto",
+ "jobs": [
+  {
+   "file": "n01.wav",
+   "voice": "Charon",
+   "text": "Part two. A hundred and fifty-five people… standing on the wings of a sinking plane."
+  },
+  {
+   "file": "n02.wav",
+   "voice": "Charon",
+   "text": "The water: five degrees. The air: minus seven. Fall in… and you have minutes."
+  },
+  {
+   "file": "n03.wav",
+   "voice": "Charon",
+   "text": "At the back, a door had been opened. The cabin was filling with water."
+  },
+  {
+   "file": "n04.wav",
+   "voice": "Charon",
+   "text": "Then, about four minutes after they hit the water… a ferry."
+  },
+  {
+   "file": "n05.wav",
+   "voice": "Charon",
+   "text": "Then another. And another. Ferries, police boats, divers."
+  },
+  {
+   "file": "n06.wav",
+   "voice": "Charon",
+   "text": "Inside the sinking plane, the captain walked the aisle. Twice. To make sure no one was left behind."
+  },
+  {
+   "file": "n07.wav",
+   "voice": "Charon",
+   "text": "Then he was the last one off."
+  },
+  {
+   "file": "n08.wav",
+   "voice": "Charon",
+   "text": "Every single person survived. All one hundred and fifty-five."
+  },
+  {
+   "file": "n09.wav",
+   "voice": "Charon",
+   "text": "Follow for more true stories… and comment the one you want next."
+  }
+ ]
+}
