@@ -1,0 +1,10 @@
+{
+ "tts_model": "auto",
+ "jobs": [
+  {
+   "file": "n07.wav",
+   "voice": "Charon",
+   "text": "Did all one hundred and fifty-five people survive? Follow… and comment “part two”. I'll post it tomorrow."
+  }
+ ]
+}
