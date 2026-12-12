@@ -1,0 +1,60 @@
+{
+ "tts_model": "auto",
+ "jobs": [
+  {
+   "file": "n01.wav",
+   "voice": "Charon",
+   "text": "In eight seconds, this plane hits the water. A hundred and fifty-five people are inside."
+  },
+  {
+   "file": "n02.wav",
+   "voice": "Charon",
+   "text": "Three minutes earlier."
+  },
+  {
+   "file": "n03.wav",
+   "voice": "Charon",
+   "text": "Geese. Both engines… dead."
+  },
+  {
+   "file": "n04.wav",
+   "voice": "Charon",
+   "text": "No power. Three thousand feet. Falling."
+  },
+  {
+   "file": "n05.wav",
+   "voice": "Charon",
+   "text": "The airport? Too far. The next runway? Too far."
+  },
+  {
+   "file": "w01.wav",
+   "voice": "Iapetus",
+   "text": "Too low. Terrain."
+  },
+  {
+   "file": "w02.wav",
+   "voice": "Iapetus",
+   "text": "Pull up. Pull up."
+  },
+  {
+   "file": "n06.wav",
+   "voice": "Charon",
+   "text": "So the captain chose the one place airliners never land… a freezing river."
+  },
+  {
+   "file": "fa1.wav",
+   "voice": "Kore",
+   "text": "Brace! Brace! Heads down!"
+  },
+  {
+   "file": "cap.wav",
+   "voice": "Algenib",
+   "text": "This is the captain. Brace for impact."
+  },
+  {
+   "file": "n07.wav",
+   "voice": "Charon",
+   "text": "Did all one hundred and fifty-five survive? Part two."
+  }
+ ]
+}
