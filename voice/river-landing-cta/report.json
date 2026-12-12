@@ -1,0 +1,17 @@
+{
+ "tts_candidates": [
+  "gemini-2.5-flash-preview-tts",
+  "gemini-2.5-pro-preview-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "jobs": [
+  {
+   "file": "n07.wav",
+   "model": "gemini-2.5-flash-preview-tts",
+   "mime": "audio/L16;codec=pcm;rate=24000"
+  }
+ ],
+ "music": []
+}
