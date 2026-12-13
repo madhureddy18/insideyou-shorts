@@ -1,0 +1,8 @@
+{
+ "tts_model": "auto",
+ "jobs": [
+  {"file": "p1.wav", "voice": "Kore", "text": "Good evening. All night staff, please report to the west exit."},
+  {"file": "w1.wav", "voice": "Enceladus", "text": "Rule six… rule six. Don't look."},
+  {"file": "p2.wav", "voice": "Kore", "text": "Thank you. The exit is this way."}
+ ]
+}
