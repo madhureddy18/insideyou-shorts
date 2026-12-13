@@ -13,5 +13,8 @@
  "audio_name": "Night Shift Rules — Tape 1",
  "at": "2026-12-13T13:27:50+05:30",
  "created": "2026-12-13T13:23:15+05:30",
- "trial": "SS_PERFORMANCE"
+ "trial": "SS_PERFORMANCE",
+ "status": "failed",
+ "error": "Instagram didn't accept the video - 400: Application does not have permission for this action",
+ "tried": "2026-12-13T13:38:14+05:30"
 }
