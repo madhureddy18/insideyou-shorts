@@ -1,0 +1,49 @@
+name: render
+
+# Renders a film's frames with Blender (Cycles, CPU) in parallel. Push render/job.json → frames land as artifacts of this run.
+on:
+  push:
+    branches: [main]
+    paths: ["render/job.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: { group: render, cancel-in-progress: true }
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { jobs: "${{ steps.p.outputs.jobs }}", scale: "${{ steps.p.outputs.scale }}", samples: "${{ steps.p.outputs.samples }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: render }
+      - id: p
+        run: |
+          echo "jobs=$(jq -c .jobs render/job.json)" >> $GITHUB_OUTPUT
+          echo "scale=$(jq -r .scale render/job.json)" >> $GITHUB_OUTPUT
+          echo "samples=$(jq -r .samples render/job.json)" >> $GITHUB_OUTPUT
+  frames:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, matrix: { job: "${{ fromJson(needs.plan.outputs.jobs) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: render }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libegl1 > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy
+      - name: Render
+        env: { CMD: "${{ matrix.job.cmd }}", SCALE: "${{ needs.plan.outputs.scale }}", SAMPLES: "${{ needs.plan.outputs.samples }}" }
+        run: |
+          cd render; nproc
+          IFS=';' read -ra A <<< "$CMD"
+          for a in "${A[@]}"; do IFS=: read s f0 f1 <<< "$a"; python -u scenes.py $s $f0 $f1 ../frames $SCALE $SAMPLES 2>&1 | grep --line-buffered -E "^FRAME|Error|error|line [0-9]+, in" || true; done
+          ls ../frames/*.jpg | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "frames-${{ matrix.job.id }}", path: frames/, retention-days: 5, compression-level: 0 }
