@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 
-concurrency: { group: render, cancel-in-progress: true }
+concurrency: { group: "render-${{ github.run_id }}", cancel-in-progress: false }
 
 jobs:
   plan:
