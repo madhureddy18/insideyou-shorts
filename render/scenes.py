@@ -33,7 +33,7 @@ def s01(f0, f1):
     mountains(rot=-1.1); B, P = build(); add_rider(B); pos = ride(B, P, f0, f1, 0, 11.5, rough=1.6); c = camera(32, 4.)
     for f in range(f0 - 1, f1 + 2):
         p, a, s = pos[f]; u = (f - f0) / (f1 - f0); fw = V((math.cos(a), math.sin(a), GR)); rt = V((math.sin(a), -math.cos(a), 0)); q = p + fw * (1.55 - .55 * u) + rt * (1.35 + .25 * u) + V((0, 0, .34 + .10 * u)) + hh(f / 24, 1.6); keycam(c, f, q, p + fw * (.35 - .1 * u) + V((0, 0, .62 + .12 * u)), p + fw * .70 + rt * .1 + V((0, 0, .5)), .03)
-@shot('s02', 3.3, 8.67)
+@shot('s02', 3.3, 8.55)
 def s02(f0, f1):
     mountains(rot=-1.1); B, P = build(); add_rider(B); pos = ride(B, P, f0, f1, 14, 12.5); c = camera(36, 5.6)
     for f in range(f0 - 1, f1 + 2):
