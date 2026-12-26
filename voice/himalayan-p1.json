@@ -1,16 +1,65 @@
 {
  "tts_model": "auto",
  "jobs": [
-  {"file": "n01.wav", "voice": "Charon", "text": "Up here, every breath has forty percent less oxygen. Engines choke. Riders gasp. And one motorcycle was built for exactly this."},
-  {"file": "n02.wav", "voice": "Charon", "text": "Ten years ago, it was born for the highest roads on Earth. Now it's back. This is how the Himalayan four-forty is made."},
-  {"file": "n03.wav", "voice": "Charon", "text": "Step one. Design. A new bike starts as a sketch. Then it's sculpted full size… in clay. By hand."},
-  {"file": "n04.wav", "voice": "Charon", "text": "Every curve is scanned into a computer. The tank. The seat. The tall front fender, set high to clear rocks and mud."},
-  {"file": "n05.wav", "voice": "Charon", "text": "Step two. The heart. One single cylinder. Four hundred and forty-three cc."},
-  {"file": "n06.wav", "voice": "Charon", "text": "The piston is eighty-one millimetres wide… and it travels eighty-six. A long stroke. That's the secret to pulling hard at low revs."},
-  {"file": "n07.wav", "voice": "Charon", "text": "Air and fuel go in. A spark. Bang. The piston is pushed down, the crank spins, and six gears send it to the rear wheel."},
-  {"file": "n08.wav", "voice": "Charon", "text": "Twenty-five horsepower. Thirty-four newton metres of torque… at just four thousand revs."},
-  {"file": "n09.wav", "voice": "Charon", "text": "But paper isn't the mountain. At five thousand metres, an engine like this can lose almost forty percent of its power."},
-  {"file": "n10.wav", "voice": "Charon", "text": "So how does it keep climbing… when the air runs out?"},
-  {"file": "n11.wav", "voice": "Charon", "text": "Part two, tomorrow. Follow, so you don't miss it."}
+  {
+   "file": "n01.wav",
+   "voice": "Charon",
+   "text": "Up here, every breath has forty percent less oxygen. Engines choke. Riders gasp. And one motorcycle was built for exactly this."
+  },
+  {
+   "file": "n02.wav",
+   "voice": "Charon",
+   "text": "This is the Himalayan four-forty. And to see how it's made… we start in England. In nineteen-oh-one."
+  },
+  {
+   "file": "n03.wav",
+   "voice": "Charon",
+   "text": "That's when Royal Enfield began. In nineteen fifty-five, it opened a factory in Madras, India… the city now called Chennai. Today, its bikes are built in factories around that city."
+  },
+  {
+   "file": "n04.wav",
+   "voice": "Charon",
+   "text": "Step one. Design. It happens in two places: a tech centre in Bruntingthorpe, England… and another in Chennai. More than eleven hundred people, building new bikes."
+  },
+  {
+   "file": "n05.wav",
+   "voice": "Charon",
+   "text": "A new bike starts as a sketch. Then it's sculpted full size… in clay. By hand. And every curve is scanned into a computer."
+  },
+  {
+   "file": "n06.wav",
+   "voice": "Charon",
+   "text": "Step two. The heart. One single cylinder. Four hundred and forty-three cc."
+  },
+  {
+   "file": "n07.wav",
+   "voice": "Charon",
+   "text": "The piston is eighty-one millimetres wide… and it travels eighty-six. A long stroke. That's the secret to pulling hard at low revs."
+  },
+  {
+   "file": "n08.wav",
+   "voice": "Charon",
+   "text": "Air and fuel go in. A spark. Bang. The piston is pushed down, the crank spins, and six gears send it to the rear wheel."
+  },
+  {
+   "file": "n09.wav",
+   "voice": "Charon",
+   "text": "Twenty-five horsepower. Thirty-four newton metres of torque… at just four thousand revs."
+  },
+  {
+   "file": "n10.wav",
+   "voice": "Charon",
+   "text": "But paper isn't the mountain. At five thousand metres, an engine like this can lose almost forty percent of its power."
+  },
+  {
+   "file": "n11.wav",
+   "voice": "Charon",
+   "text": "So how does it keep climbing… when the air runs out?"
+  },
+  {
+   "file": "n12.wav",
+   "voice": "Charon",
+   "text": "Part two, tomorrow. The answer… and the factory. Follow, so you don't miss it."
+  }
  ]
 }
