@@ -24,7 +24,8 @@ def shot(name, t0, t1):
 def mountains(sky='kloofendal_48d_partly_cloudy_puresky', skyrot=0., sun=1., rot=0., rocks=True, haze=26000., hz=1., hazecol='#a9bfd8', snowy=.5, x0=-60, x1=130, **k):
     hdri(sky, '4k', sun, rot=skyrot); near(x0, x1, snowy); far(rot=rot, haze=haze, hz=hz, hazecol=hazecol, **k)
     if rocks:
-        scatter(['namaqualand_boulder_02', 'namaqualand_boulder_03', 'namaqualand_boulder_05', 'rock_07', 'rock_09'], 150, x0, x1, (3.6, 18), (.35, 2.2), 1); scatter(['namaqualand_boulder_02', 'namaqualand_boulder_04', 'rock_09'], 150, x0, x1, (-14, -3.5), (.25, 1.3), 2); scatter(['rock_07', 'rock_09'], 240, x0, x1, (-3.1, -2.3), (.04, .16), 5, sink=.1)
+        if rocks != 'edge': scatter(['namaqualand_boulder_02', 'namaqualand_boulder_03', 'namaqualand_boulder_05', 'rock_07', 'rock_09'], 150, x0, x1, (3.6, 18), (.35, 2.2), 1); scatter(['namaqualand_boulder_02', 'namaqualand_boulder_04', 'rock_09'], 150, x0, x1, (-14, -3.5), (.25, 1.3), 2)
+        scatter(['rock_07', 'rock_09'], 240, x0, x1, (-3.1, -2.3), (.04, .16), 5, sink=.1)
     kerbs(x0, x1)
 
 # ================================================================== the pass
@@ -41,7 +42,7 @@ def s02(f0, f1):
 
 @shot('s03', 8.55, 10.75)
 def s03(f0, f1):
-    mountains(rot=-1.1, skyrot=2.2, x0=-30, x1=90); B, P = build(); x, y, a = at(6); B.location = (x, y - .9, road_z(x) - .008); B.rotation_euler = (math.radians(-0), -math.atan(GR), a + .10); B.rotation_euler.x = math.radians(-7); P['steer'].rotation_euler = (0, 0, .0); c = camera(48, 2.8); p = V((x, y - .9, road_z(x))); fw = V((math.cos(a + .1), math.sin(a + .1), GR)); rt = V((math.sin(a + .1), -math.cos(a + .1), 0))
+    mountains(rot=-1.1, skyrot=2.2, x0=-30, x1=90, rocks='edge'); B, P = build(); x, y, a = at(6); B.location = (x, y - .9, road_z(x) - .008); B.rotation_euler = (math.radians(-0), -math.atan(GR), a + .10); B.rotation_euler.x = math.radians(-7); P['steer'].rotation_euler = (0, 0, .0); c = camera(48, 2.8); p = V((x, y - .9, road_z(x))); fw = V((math.cos(a + .1), math.sin(a + .1), GR)); rt = V((math.sin(a + .1), -math.cos(a + .1), 0))
     for f in range(f0 - 1, f1 + 2):
         u = (f - f0) / (f1 - f0); q = p + fw * (3.3 - .45 * u) + rt * (2.15 - .1 * u) + V((0, 0, .62 + .10 * u)) + hh(f / 24, .8); keycam(c, f, q, p + fw * .10 + V((0, 0, .72)), p + fw * .45 + rt * .1 + V((0, 0, .75)))
 @shot('s04', 10.75, 12.3)
@@ -248,7 +249,7 @@ def s17(f0, f1):
 
 # ================================================================== the storm
 def storm(strength=.62, **k):
-    mountains(sky='snow_field_2_puresky', sun=strength, rot=-1.1, haze=1500., hazecol='#aab4c0', hz=strength * .95, snowy=.95, **k)
+    mountains(sky='snow_field_2_puresky', sun=strength, rot=-1.1, haze=1500., hazecol='#aab4c0', hz=strength * .95, snowy=.95, rocks='edge', **k)
 @shot('s18', 72.4, 79.0)
 def s18(f0, f1):
     storm(x0=-40, x1=120); B, P = build(M=mats(.5)); add_rider(B); pos = ride(B, P, f0, f1, 10, 7.6, 3.4, rough=1.5); L = bpy.data.lights.new('h', 'SPOT'); L.energy = 420; L.spot_size = .75; L.spot_blend = .7; L.color = (.92, .96, 1.); L.shadow_soft_size = .04; lo = bpy.data.objects.new('h', L); link(lo, P['steer']); lo.location = (.60, 0, .945); lo.rotation_mode = 'QUATERNION'; lo.rotation_quaternion = V((1, 0, -.10)).to_track_quat('-Z', 'Y'); c = camera(58, 3.2)
