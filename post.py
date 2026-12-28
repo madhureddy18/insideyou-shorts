@@ -192,10 +192,10 @@ def main():
     else:
         todo = due_items()
     if os.environ.get("DRY_RUN") == "1":
-        me = requests.get(f"{GRAPH}/{VER}/me", params={"fields": "username", "access_token": token}, timeout=30)
+        me = requests.get(f"{GRAPH}/{VER}/me", params={"fields": "username,followers_count,account_type", "access_token": token}, timeout=30)
         if not me.ok:
             raise SystemExit("Instagram rejected the token - " + err(me))
-        print(f"dry run OK - token works for @{me.json().get('username')}; due now: {[v.name for v, _ in todo]}")
+        print(f"dry run OK - token works for @{me.json().get('username')} ({me.json().get('account_type')}, {me.json().get('followers_count')} followers); due now: {[v.name for v, _ in todo]}")
         return 0
     if not todo:
         print("Nothing due.")
