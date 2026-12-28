@@ -1,6 +1,6 @@
-# Verse Films Studio
+# Sketch to Road Studio
 
-Your free website for posting 3D and miniature Reels to **@ifversefilms**:
+Your free website for posting 3D and miniature Reels to **@sketchtoroad**:
 **https://madhureddy18.github.io/insideyou-shorts/**
 
 - Add a video on the site (or Claude drops one in `queue/`), set caption + up to 5 hashtags, then **Post now** or **Schedule**.
@@ -13,7 +13,7 @@ How it works: the site saves videos into `queue/` in this repo; GitHub Actions p
 Instagram API (`post.yml` → `post.py`). `wait.yml` holds the schedule so posts go out on time. Free, no servers.
 
 ## Secrets (Settings → Secrets and variables → Actions)
-- `IG_TOKEN` – the @ifversefilms Instagram token.
+- `IG_TOKEN` – the @sketchtoroad Instagram token.
 - `GH_PAT` – fine-grained GitHub token for this repo with *Secrets: Read and write*; `refresh-ig-token.yml` uses it
   every Monday to keep IG_TOKEN alive.
 

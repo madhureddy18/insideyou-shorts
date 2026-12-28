@@ -1,4 +1,4 @@
-"""Post Reels to Instagram (@ifversefilms). Runs on GitHub Actions, driven by the website (index.html).
+"""Post Reels to Instagram (@sketchtoroad). Runs on GitHub Actions, driven by the website (index.html).
 
 queue/<id>.mp4 + queue/<id>.json + optional queue/<id>.jpg (cover)
   json: {"title", "caption", "hashtags": [max 5], "first_comment", "keywords", "audio_name", "trial" (MANUAL | SS_PERFORMANCE: post as a trial reel), "thumb_offset" (ms),
