@@ -12,9 +12,5 @@
  "first_comment": "",
  "audio_name": "Sketch to Road: Himalayan 440",
  "at": null,
- "created": "2026-12-28T10:35:00+05:30",
- "trial": "MANUAL",
- "status": "failed",
- "error": "Instagram didn't accept the video - 400: Application does not have permission for this action",
- "tried": "2026-12-28T10:42:08+05:30"
+ "created": "2026-12-28T10:35:00+05:30"
 }
