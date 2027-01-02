@@ -14,8 +14,8 @@ def load_bike():
     new=[o for o in bpy.data.objects if o not in before]
     for o in list(new):
         if o.name.startswith('Icosphere'): new.remove(o); bpy.data.objects.remove(o)
-    drop={98,99,100,101,56,57,58,59,150,165,166,96 if False else -1,148}
-    chrome=M('blackchrome',(.045,.048,.052),1,.13,1); carbon=M('carbon',(.012,.012,.013),0,.32,.6)
+    drop={98,99,100,101,56,57,58,59,150,165,166,148,111}-set(globals().get('KEEP',()))
+    chrome=M('blackchrome',globals().get('BODY',(.045,.048,.052)),1,.13,1); carbon=M('carbon',(.012,.012,.013),0,.32,.6)
     rim=M('rim',(.02,.02,.021),.6,.3,.3); rubber=M('rubber',(.014,.014,.014),0,.62); plastic=M('plastic',(.018,.018,.019),0,.45)
     steelm=M('bsteel',(.45,.45,.46),1,.25); engine=M('engine',(.10,.10,.105),.9,.38); titan=M('titan',(.34,.28,.24),1,.27)
     gold=M('fork',(.42,.26,.07),1,.28); green=M('green',(.03,.42,.03),.1,.28,.8); dark=M('lens',(.006,.006,.007),0,.06,1)
@@ -41,7 +41,7 @@ def load_bike():
             if n in(87,): k=titan
             if n==48: k=dark
             if n in(113,): k=chrome
-            if n in(111,): k=green
+            if n==51: k=carbon
             o.data.materials[i]=k
         p=fw if n in F else rw if n in R else root
         o.parent=p; o.matrix_parent_inverse=Matrix(); o.matrix_basis=p.matrix_world.inverted()@X@mw
@@ -49,6 +49,20 @@ def load_bike():
         try:
             if o.type!='MESH': bpy.data.objects.remove(o)
         except ReferenceError: pass
+    global GREEN; GREEN=green
+    N={'H1':(.045,.44,.90),'H2':(.05,.47,.76),'A1':(.165,.22,.865),'A2':(.20,.20,.70),'B1':(.205,.02,.80),'B2':(.222,.0,.62),'C1':(.19,-.16,.72),'C2':(.205,-.17,.50),'D':(.17,-.19,.36)}
+    TR=['H1 A1','H2 A2','H1 A2','A1 B1','A2 B1','A2 B2','B1 C1','B2 C1','B2 C2','C1 C2','C2 D','A1 A2','B1 B2','H1 H2']
+    def tube(a,b,r=.0135):
+        cu=bpy.data.curves.new('trel','CURVE'); cu.dimensions='3D'; cu.bevel_depth=r; cu.bevel_resolution=4; sp=cu.splines.new('POLY'); sp.points.add(1); sp.points[0].co=(*a,1); sp.points[1].co=(*b,1); cu.materials.append(green)
+        o=bpy.data.objects.new('trel',cu); sc.collection.objects.link(o); o.parent=root
+    for s_ in(-1,1):
+        q=lambda k:(N[k][0]*s_,N[k][1],N[k][2])
+        for e_ in TR: a_,b_=e_.split(); tube(q(a_),q(b_))
+        for k in N:
+            me=bpy.data.meshes.new('trel'); import bmesh; bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=.0165); bm.to_mesh(me); me.materials.append(green); [setattr(f_,'use_smooth',True) for f_ in me.polygons]
+            o=bpy.data.objects.new('trel',me); o.location=q(k); sc.collection.objects.link(o); o.parent=root
+    for k in('A1','C1','D','H1','H2'): tube((-N[k][0],N[k][1],N[k][2]),N[k])
+    if globals().get('NOWINGS'): return root,fw,rw
     # carbon wings: upper pair beside the screen, lower pair on the fairing
     def wing(y,z,x0,x1,ch0,ch1,drop_,plate):
         for s in(-1,1):

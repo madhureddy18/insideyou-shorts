@@ -20,11 +20,11 @@ def _caps(name,segs,mat,vox=.011,smooth=14):
     return o
 def leather(name,col,acc,panels):
     m=M(name,col,0,.42,.25); nt=m.node_tree; b=nt.nodes['Principled BSDF']; L=nt.links
-    tc=nt.nodes.new('ShaderNodeTexCoord'); no=nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=16; no.inputs['Detail'].default_value=3; no.inputs['Distortion'].default_value=1.2
+    tc=nt.nodes.new('ShaderNodeTexCoord'); no=nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=9; no.inputs['Detail'].default_value=2; no.inputs['Distortion'].default_value=.35
     n2=nt.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=260
     mp=nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1,2.2,1)
     L.new(tc.outputs['Object'],mp.inputs['Vector']); L.new(mp.outputs['Vector'],no.inputs['Vector']); L.new(tc.outputs['Object'],n2.inputs['Vector'])
-    b1=nt.nodes.new('ShaderNodeBump'); b1.inputs['Strength'].default_value=.55; b1.inputs['Distance'].default_value=.02; L.new(no.outputs['Fac'],b1.inputs['Height'])
+    b1=nt.nodes.new('ShaderNodeBump'); b1.inputs['Strength'].default_value=.4; b1.inputs['Distance'].default_value=.02; L.new(no.outputs['Fac'],b1.inputs['Height'])
     b2=nt.nodes.new('ShaderNodeBump'); b2.inputs['Strength'].default_value=.25; b2.inputs['Distance'].default_value=.001; L.new(n2.outputs['Fac'],b2.inputs['Height']); L.new(b1.outputs['Normal'],b2.inputs['Normal']); L.new(b2.outputs['Normal'],b.inputs['Normal'])
     if panels:   # accent stripe down the outer arm and thigh, and across the back
         sp=nt.nodes.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'],sp.inputs['Vector'])

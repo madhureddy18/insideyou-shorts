@@ -1,0 +1,61 @@
+name: yt-film
+# Renders the Sketch to Road long video. Only on the yt-ninja-h2r branch; publishes nothing.
+on:
+  push:
+    branches: [yt-ninja-h2r]
+    paths: ["yt/ninja/job.json"]
+permissions: { contents: write }
+concurrency: { group: "yt-film", cancel-in-progress: false }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.p.outputs.m }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 yt/ninja/plan.py >> $GITHUB_OUTPUT
+      - id: c
+        uses: actions/cache@v4
+        with: { path: "/tmp/ca", key: "ninja-assets-v2" }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          sudo mkdir -p /home/claude && sudo chown -R $USER /home/claude && python3 yt/ninja/fetch.py
+          mkdir -p /tmp/ca && tar cf /tmp/ca/a.tar -C /home/claude h2r/assets obj
+  frames:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { j: "${{ fromJson(needs.plan.outputs.m) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/cache/restore@v4
+        with: { path: "/tmp/ca", key: "ninja-assets-v2" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libegl1 > /dev/null
+          pip install -q bpy==5.3.1 numpy
+          sudo mkdir -p /home/claude/h2r && sudo chown -R $USER /home/claude
+          [ -f /tmp/ca/a.tar ] && tar xf /tmp/ca/a.tar -C /home/claude || python3 yt/ninja/fetch.py
+          cp -r yt/ninja/*.py yt/ninja/*.json yt/ninja/tex /home/claude/h2r/
+      - run: |
+          W=$(jq -r .w yt/ninja/job.json); H=$(jq -r .h yt/ninja/job.json); S=$(jq -r .s yt/ninja/job.json); mkdir -p frames
+          for t in ${{ matrix.j.t }}; do IFS=: read s a b <<< "$t"; python3 -u /home/claude/h2r/film.py $s $a $b "$PWD/frames" $W $H $S > l.txt 2>&1 || true; grep -E "^FRAME" l.txt || true; if grep -qE "^Traceback|Error" l.txt; then (echo "== $t"; grep -vE "INFO|Deprec" l.txt | tail -12) | tee -a frames/err_${{ matrix.j.i }}.txt; fi; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "f-${{ matrix.j.i }}", path: frames/, retention-days: 7, compression-level: 0 }
+  join:
+    needs: frames
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: fr, merge-multiple: true }
+      - run: |
+          sudo apt-get update -q; sudo apt-get install -yq ffmpeg > /dev/null; N=$(jq -r .name yt/ninja/job.json); mkdir -p out/$N
+          cat fr/err_*.txt > out/$N/errors.txt 2>/dev/null || true
+          if [ "$(jq -r .mode yt/ninja/job.json)" = stills ]; then cp fr/*.jpg out/$N/ || true; else python3 yt/ninja/join.py fr out/$N; fi
+          git config user.name "render-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "yt-out-$N"; git rm -rfq --cached .; git add -f out; git commit -qm "$N"; git push -qf origin "yt-out-$N"
