@@ -14,7 +14,7 @@ save(A+'sky.hdr',F('qwantani_sunrise_puresky')['hdri']['2k']['hdr']['url'])
 for a,n in [('asphalt_02','asphalt'),('concrete_wall_008','concrete'),('concrete_floor_worn_001','gfloor'),('factory_wall','gwall2'),('corrugated_iron_02','gmetal')]:
     f=F(a)
     for k,s in [('Diffuse','col'),('Rough','rough'),('nor_gl','nor')]: save(f'{A}{n}_{s}.jpg',f[k]['2k']['jpg']['url'])
-used=sorted(set(re.findall(r"put\('(\w+)'",open(os.path.dirname(os.path.abspath(__file__))+'/garage.py').read()+open(os.path.dirname(os.path.abspath(__file__))+'/shotdefs.py').read())|{'combination_wrench','flathead_screwdriver','screwdriver'}))
+used=sorted(set(re.findall(r"put\('(\w+)'",open(os.path.dirname(os.path.abspath(__file__))+'/garage.py').read()+open(os.path.dirname(os.path.abspath(__file__))+'/shotdefs.py').read()))|{'combination_wrench','flathead_screwdriver','screwdriver'})
 for a in used:
     x=F(a)['gltf']; x=x['1k' if '1k' in x else list(x)[-1]]['gltf']; d=f'{A}models/{a}/'; save(d+a+'.gltf',x['url'])
     for p,i in x['include'].items():
