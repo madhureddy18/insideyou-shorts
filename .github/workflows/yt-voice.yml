@@ -1,0 +1,18 @@
+name: yt-voice
+# Narration for the Sketch to Road long video. Only on the yt-ninja-h2r branch.
+on:
+  push:
+    branches: [yt-ninja-h2r]
+    paths: ["yt/ninja/voice.json"]
+permissions: { contents: write }
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python3 tools/gemini_audio.py yt/ninja/voice.json vo || true
+      - run: |
+          git config user.name "voice-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan yt-voice; git rm -rfq --cached .; git add -f vo; git commit -qm "voice"; git push -qf origin yt-voice

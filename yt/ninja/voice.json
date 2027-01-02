@@ -1,0 +1,78 @@
+{
+ "tts_model": "auto",
+ "jobs": [
+  {
+   "file": "c01.wav",
+   "voice": "Charon",
+   "style": "Read this as a documentary narrator telling a true, tense story to a friend: deep, confident, natural, medium-fast pace, real pauses at the dots, never shouting, no announcer voice. Say only the script",
+   "text": "This man has less than thirty seconds to reach four hundred kilometres an hour. Any longer... and his tyres could come apart. Even the company that built this bike says it stops at three hundred and eighty. ... It has no headlight. No warranty. And you're not allowed to ride it on a road. This is the Ninja H2R. And to build it, engineers needed a part that outside companies refused to make."
+  },
+  {
+   "file": "c02.wav",
+   "voice": "Charon",
+   "style": "Read this as a documentary narrator telling a true, tense story to a friend: deep, confident, natural, medium-fast pace, real pauses at the dots, never shouting, no announcer voice. Say only the script",
+   "text": "Inside Kawasaki, the bike had a code. Eighty-two hundred. It started as a quiet side project. And according to Cycle World, the man behind it had already designed the very first Ninja, back in 1984. This time, there was no race to win. The goal was a motorcycle with no limits. Acceleration no rider had ever felt. Piece one. The frame. Thin steel tubes, welded into a cage. So it can flex at high speed... and let the heat escape."
+  },
+  {
+   "file": "c03.wav",
+   "voice": "Charon",
+   "style": "Read this as a documentary narrator telling a true, tense story to a friend: deep, confident, natural, medium-fast pace, real pauses at the dots, never shouting, no announcer voice. Say only the script",
+   "text": "Piece two. The engine. It's only one litre. To make the power they wanted, it needed more air than it could ever breathe by itself. Because an engine is really just an air pump. Fuel is easy to add. Air isn't. So you have to force it in. A turbo can do that. It spins on exhaust gas. But it needs a moment to wake up. And on a motorcycle, leaned over in a corner, a late kick of power can throw you off. So Kawasaki chose a supercharger. Driven directly by the engine. You turn your wrist... and it's already there. And that's when they hit a wall."
+  },
+  {
+   "file": "c04.wav",
+   "voice": "Charon",
+   "style": "Read this as a documentary narrator telling a true, tense story to a friend: deep, confident, natural, medium-fast pace, real pauses at the dots, never shouting, no announcer voice. Say only the script",
+   "text": "When you squeeze air, it gets hot. Pump up a bicycle tyre, then touch the pump. Same thing. And hot air can make the fuel explode too early. Engineers call it knock. It can break an engine from the inside. Cars fix this with an intercooler. A radiator, just for air. But on a motorcycle... there's no room. So Kawasaki asked outside companies for a supercharger that could work without one. They said no."
+  },
+  {
+   "file": "c05.wav",
+   "voice": "Charon",
+   "style": "Read this as a documentary narrator telling a true, tense story to a friend: deep, confident, natural, medium-fast pace, real pauses at the dots, never shouting, no announcer voice. Say only the script",
+   "text": "But Kawasaki doesn't only make motorcycles. Another part of the same company makes jet engines. So the bike engineers went to them. And the idea was simple. Don't cool the hot air. Don't heat it up in the first place. Piece three. This. A wheel of blades, sixty-nine millimetres wide. About the size of a tennis ball. At full speed, it spins a hundred and thirty thousand times a minute. That's more than two thousand turns... every second. The tips of the blades move faster than sound. And it pushes two hundred litres of air into the engine, every second. So cleanly, that the intercooler was simply not needed."
+  },
+  {
+   "file": "c06.wav",
+   "voice": "Charon",
+   "style": "Read this as a documentary narrator telling a true, tense story to a friend: deep, confident, natural, medium-fast pace, real pauses at the dots, never shouting, no announcer voice. Say only the script",
+   "text": "Now look where it sits. Right behind the cylinders. Just in front of the rider. So what happens... if it breaks apart at full speed? Jet engines face the same question. So Kawasaki used the same answer. Piece four. A casing, designed to catch the pieces. They broke it on a computer first. Then they built a test rig, and checked it for real."
+  },
+  {
+   "file": "c07.wav",
+   "voice": "Charon",
+   "style": "Read this as a documentary narrator telling a true, tense story to a friend: deep, confident, natural, medium-fast pace, real pauses at the dots, never shouting, no announcer voice. Say only the script",
+   "text": "But now, everything around it had to survive. Piece five. Exhaust valves, made with the same kind of metal used in gas turbines. Piece six. A gearbox that works like the ones in MotoGP. Only small rings move, so each shift takes a blink. Piece seven. Where the mirrors should be... wings. To keep the front wheel on the ground. And piece eight. Racing tyres, that have to be warmed up before you ride. Now add it all up. The road version makes around two hundred horsepower. This one... three hundred and ten."
+  },
+  {
+   "file": "c08.wav",
+   "voice": "Charon",
+   "style": "Read this as a documentary narrator telling a true, tense story to a friend: deep, confident, natural, medium-fast pace, real pauses at the dots, never shouting, no announcer voice. Say only the script",
+   "text": "Which brings us back to that bridge. It's the summer of 2016, in Turkey. The rider is a world champion, Kenan Sofuoglu. The bridge is brand new. Closed. Five in the morning. Kawasaki told him three hundred and eighty. Four hundred was the dream."
+  },
+  {
+   "file": "c09.wav",
+   "voice": "Charon",
+   "style": "Read this as a documentary narrator telling a true, tense story to a friend: deep, confident, natural, medium-fast pace, real pauses at the dots, never shouting, no announcer voice. Say only the script",
+   "text": "Twenty-six seconds. Four hundred kilometres an hour... on the dashboard. It was never an official record. It didn't need to be."
+  },
+  {
+   "file": "c10.wav",
+   "voice": "Charon",
+   "style": "Read this as a documentary narrator telling a true, tense story to a friend: deep, confident, natural, medium-fast pace, real pauses at the dots, never shouting, no announcer voice. Say only the script",
+   "text": "So why can't you ride it on the road? No headlight, and no mirrors, because it was never meant for one. A hundred and twenty decibels, because the exhaust is almost a straight pipe. An inspection, after every fifteen hours of hard riding. And no warranty. Because the limits... are now your job."
+  },
+  {
+   "file": "c11.wav",
+   "voice": "Charon",
+   "style": "Read this as a documentary narrator telling a true, tense story to a friend: deep, confident, natural, medium-fast pace, real pauses at the dots, never shouting, no announcer voice. Say only the script",
+   "text": "But here's the part most people miss. A few years later, the same idea came back, in a very different bike. The H2 SX. Made for long trips, with a passenger and luggage. And Kawasaki says it goes about twenty-five per cent further on the same fuel than the H2. The wildest motorcycle they ever made wasn't only a show-off. It was a test. Sometimes, you have to build the thing nobody can use... to learn how to build the thing everybody can."
+  }
+ ],
+ "music": [
+  {
+   "file": "score.wav",
+   "prompt": "Instrumental only, no vocals. Dark cinematic documentary score for a film about a dangerous superbike: low pulsing synth bass, ticking percussion, tension building slowly, industrial metal hits, 110 BPM, hopeful warm ending.",
+   "seconds": 120
+  }
+ ]
+}
