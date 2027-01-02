@@ -19,7 +19,7 @@ def s_launch():
     return ridecam(100,(-2.6,1.6,.5),(-3.4,-1.4,.6),(0,.1,.75),(0,.5,.75),36,V=70,pitch=lambda u:9*math.sin(seg(u,.18,.95)*math.pi)**1.0,shake=.02)
 def s_away(): 
     bike(True); ridelights()
-    def p(u,t): q=ride(t,620,60); look((-3.2,606,1.0),q+Vector((0,0,.9)),lerp(34,60,u),None,6,.006,t)
+    def p(u,t): q=ride(t,613,26); look((-3.3,606,.9),q+Vector((0,0,.95)),lerp(38,95,e(u)),None,6,.004,t)
     return p
 def s_dash():
     bike(True); ridelights()
@@ -96,8 +96,8 @@ def s_weld():
     def p(u,t): f=.6+.4*abs(nz(t,3,13)); on=1 if (t*1.1)%1<.8 else 0; L.energy=38*f*on; core.scale=(max(1e-4,on*f),)*3; sp(t,on); look(pt+Vector((.34-.10*u,-.62,.20)),pt+Vector((-.02,0,-.02)),50,pt,3.2,.003,t)
     return p
 def s_frameheat():
-    lift(.1,0,118); bike(False); bikepose(); G=parts(); hide(G,{'frame','engine'}); m=emit('ht',(1,.25,.03),2.2); 
-    L=area((0,0,0),(0,0,1),(.5,.5),0,(1,.35,.08)); L.type='POINT'; L.shadow_soft_size=.1; o=[x for x in bpy.data.objects if x.data is L][0]; bpy.context.view_layer.update(); ctr=root.matrix_world@Vector((0,.12,.58)); o.location=ctr
+    lift(.1,0,118); bike(False); bikepose(); G=parts(); hide(G,{'frame','engine'}); m=emit('ht',(1,.14,.01),1.8); 
+    L=bpy.data.lights.new('hp','POINT'); L.color=(1,.35,.08); L.shadow_soft_size=.1; o=bpy.data.objects.new('hp',L); sc.collection.objects.link(o); bpy.context.view_layer.update(); ctr=root.matrix_world@Vector((0,.12,.58)); o.location=ctr
     D=[(an(ball(.010,m)),random.uniform(-.16,.16),random.uniform(-.1,.35),random.random()) for _ in range(60)]
     def p(u,t):
         L.energy=60+20*nz(t,2,4)
@@ -157,13 +157,13 @@ def s_inspect():
     lift(.1,0,118); bike(False); bikepose(); bpy.context.view_layer.update(); pt=root.matrix_world@Vector((.335,.03,.50)); n=(root.matrix_world.to_3x3()@Vector((1,0,0))).normalized(); pv=an(em('pv')); pv.location=pt+n*.03; put('ratchet_wrench',(0,0,0),0,1.5)
     for o in [o for o in bpy.data.objects if o.name.startswith('ratchet') and o.parent is None and o.matrix_world.translation.length<.3]: m=o.matrix_world.copy(); o.parent=pv; o.matrix_parent_inverse=Matrix(); o.matrix_basis=Matrix.Translation((0,0,-.15))@m
     area(pt+n*1.4+Vector((.3,0,.7)),pt,(.8,.4),45,(1,.75,.5)); ax=math.atan2(n.y,n.x)
-    def p(u,t): k=(t*1.7)%1; a=lerp(-35,35,e(k/.6)) if k<.6 else lerp(35,-35,e((k-.6)/.4)); pv.rotation_mode='XYZ'; pv.rotation_euler=(0,0,0); pv.matrix_basis=Matrix.Translation(pt+n*.03)@Matrix.Rotation(rad(a),4,n)@Matrix.Rotation(ax+rad(90),4,'Z'); look(pt+n*(.95-.1*u)+Vector((.28,-.15,.25)),pt+Vector((0,0,-.03)),48,pt,3,.003,t)
+    def p(u,t): k=(t*1.05)%1; a=lerp(-35,35,e(k/.6)) if k<.6 else lerp(35,-35,e((k-.6)/.4)); pv.rotation_mode='XYZ'; pv.rotation_euler=(0,0,0); pv.matrix_basis=Matrix.Translation(pt+n*.03)@Matrix.Rotation(rad(a),4,n)@Matrix.Rotation(ax+rad(90),4,'Z'); look(pt+n*(.95-.1*u)+Vector((.28,-.15,.25)),pt+Vector((0,0,-.03)),48,pt,3,.003,t)
     return p
 def s_dark():
     lift(.1,0,118); bike(False); bikepose(); cm=gcam((.4,-3.5,1.15),(.3,-4.1,1.3),(-.1,0,1.0),(-.1,.5,1.15),36,28,fs=5,focus=(0,-.2,1)); L=[l for l in bpy.data.lights]; E=[l.energy for l in L]; d=P.get('off',1e9)
     def p(u,t):
         cm(u,t)
-        for l,x in zip(L,E): l.energy=x*(1 if t<d else .012 if l.type=='SPOT' else .10)
+        for l,x in zip(L,E): l.energy=x*(1 if t<d else .05 if l.type=='SPOT' else .30)
     return p
 def s_sxgarage():
     bike(False); tourbits(); root.location=(.1,.2,0); area((2.2,-2.6,2.4),(0,0,.7),(1.8,.6),150,(1,.78,.55)); area((-2.6,-1.8,1.6),(0,0,.7),(.6,1.6),90,(.6,.76,1)); cm=gcam((1.9,-3.4,1.1),(.6,-3.5,.9),(0,.1,.7),(0,.1,.7),36,fs=4,focus=(0,-.2,.7))
@@ -176,7 +176,7 @@ def s_imp():
     if P.get('ball'): b=ball(.335,flat('tennis',(.55,.72,.05),.9),(.78,.12,.335),4); q=lathe('seam',[(.333,-.012),(.342,0),(.333,.012)],flat('sm',(.85,.88,.8),.7),64); q.location=b.location; q.rotation_euler=(rad(60),rad(25),0)
     def p(u,t):
         a=(v0*t+(v1-v0)*t*t/(2*(N/24)))*6.283; I.rotation_euler=(0,0,a); k=e(u)
-        if hot: setem(m,(1,.16,.02),5*e(seg(u,.2,1)))
+        if hot: setem(m,(1,.055,.003),1.5*e(seg(u,.1,.9)))
         tg=Vector((.34 if P.get('ball') else 0,0,.34)); look((lerp(dd[0],dd[3],k),lerp(dd[1],dd[4],k),lerp(dd[2],dd[5],k)),tg+Vector(P.get('tg',[0,0,0])),P.get('lens',55),None,P.get('fs',5),.003,t)
     return p
 def s_cylin():
@@ -196,23 +196,23 @@ def s_squeeze():
     return p
 def s_pump():
     studio(); mt=M('tb',(.62,.05,.03),.2,.28,.6); st=ALU(); bk=M('b',(.02,.02,.022),0,.4); tube=curve([(0,0,.08),(0,0,1.15)],.11,mt); gl=emit('gl',(1,.16,.02),0); hot=lathe('hot',[(.118,.10),(.118,.52)],gl,48); box('base',(.5,.26,.05),(0,0,.025),bk,.02); h=an(em('h')); q=curve([(0,0,0),(0,0,1.1)],.022,st); q.parent=h; q=curve([(-.32,0,1.1),(.32,0,1.1)],.05,bk); q.parent=h; lathe('cap',[(.03,1.18),(.13,1.18),(.13,1.10)],st,48); curve([(.10,0,.14),(.45,-.1,.10),(.85,.1,.06),(1.5,.5,.05)],.028,bk)
-    def p(u,t): a=abs(math.sin(t*3.6)); h.location=(0,0,lerp(.18,.95,a)); setem(gl,(1,.16,.02),9*e(u)); look((1.0-.4*u,-3.0,1.1),(.05,0,.78),48,(0,-.1,.5),5,.003,t)
+    def p(u,t): a=abs(math.sin(t*3.6)); h.location=(0,0,lerp(.18,.95,a)); setem(gl,(1,.055,.003),1.5*e(u)); look((1.0-.4*u,-3.3,1.25),(.05,0,.98),34,(0,-.1,.5),5,.003,t)
     return p
 def s_turbo():
-    studio(); R,o=glb('turbo',M('ti',(.40,.41,.43),1,.32)); R.scale=(.085,)*3; R.location=(0,0,0); hotm=M('hot',(.30,.22,.18),1,.4); C=an(em('C',R,(0,0,8.1))); spin=[x for x in o if 'Turbine' in x.name]; 
+    studio(key=1.3); area((2.6,-.5,.9),(.3,0,.69),(.5,.5),25,(.8,.9,1)); R,o=glb('turbo',M('ti',(.40,.41,.43),1,.32)); R.scale=(.085,)*3; R.location=(0,0,0); hotm=M('hot',(.30,.22,.18),1,.4); C=an(em('C',R,(0,0,8.1))); spin=[x for x in o if 'Turbine' in x.name]; 
     for x in spin: m=x.matrix_basis.copy(); x.parent=C; x.matrix_basis=Matrix.Translation((0,0,-8.1))@m; x.data.materials[0]=ALU()
     for x in o:
         if 'Exhaust_Housing' in x.name or 'Dump' in x.name: x.data.materials[0]=hotm
     wake=P.get('wake',0)
-    def p(u,t): w=(t*3.0 if not wake else 3.5*max(0,t-.9)**2); C.rotation_euler=(w*6.283/2,0,0); setem(hotm,(1,.14,.015),lerp(.0,4.5,e(u))); look((2.1-.25*u,-1.25+.3*u,1.0),(.12,0,.68),52,(.5,-.1,.7),5,.003,t)
+    def p(u,t): w=(t*3.0 if not wake else 3.5*max(0,t-.9)**2); C.rotation_euler=(w*6.283/2,0,0); setem(hotm,(1,.05,.003),lerp(.15,1.2,e(u))); look((2.35-.25*u,-1.9+.3*u,1.15),(.02,0,.66),40,(.5,-.1,.7),6,.003,t)
     return p
 def s_drive():
-    studio(); al=ALU(); ds=DSTEEL(); gd=M('gd',(.55,.38,.14),1,.28); X=em('x',loc=(0,0,.75)); X.rotation_euler=(rad(90),0,0); big=an(em('b',X,(-.66,-.18,0))); g=gear(.62,46,.14,ds); g.parent=big; sm=an(em('sm',X,(.10,-.18,0))); g=gear(.145,11,.14,gd); g.parent=sm; I,_=impeller(al,.0085); I.parent=sm; I.location=(0,0,.16); 
+    studio(key=1.8); al=ALU(); ds=DSTEEL(); gd=M('gd',(.55,.38,.14),1,.28); X=em('x',loc=(0,0,.75)); X.rotation_euler=(rad(90),0,0); big=an(em('b',X,(-.66,-.18,0))); g=gear(.62,46,.14,ds); g.parent=big; sm=an(em('sm',X,(.10,-.18,0))); g=gear(.145,11,.14,gd); g.parent=sm; I,_=impeller(al,.0085); I.parent=sm; I.location=(0,0,.16); 
     q=curve([(0,0,-.5),(0,0,.25)],.035,al); q.parent=sm; q=curve([(0,0,-.5),(0,0,.2)],.08,al); q.parent=big
-    def p(u,t): a=.55*t*6.283*(1+.8*u); big.rotation_euler=(0,0,a); sm.rotation_euler=(0,0,-a*46/11+.14); look((lerp(.95,.35,e(u)),-2.9,1.25),(-.2,0,.60),48,(-.1,-.2,.6),6,.003,t)
+    def p(u,t): a=.10*t*6.283*(1+1.2*u); big.rotation_euler=(0,0,a); sm.rotation_euler=(0,0,-a*46/11+.14); look((lerp(.95,.35,e(u)),-2.9,1.25),(-.2,0,.60),48,(-.1,-.2,.6),6,.003,t)
     return p
 def s_ic():
-    studio(); ic=intercooler(); ic.rotation_euler=(0,0,rad(12)); ic.location=(0,0,.05); ms=[emit(f'a{i}',heat(.6*(1-i/9)),5) for i in range(10)]; D=[(an(ball(.018,ms[0])),random.random(),random.uniform(-.07,.07),random.uniform(.06,.5)) for _ in range(110)]
+    studio(); ic=intercooler(); ic.rotation_euler=(0,0,rad(12)); ic.location=(0,0,.05); ms=[emit(f'a{i}',heat(.6*(1-i/9)),2) for i in range(10)]; D=[(an(ball(.018,ms[0])),random.random(),random.uniform(-.07,.07),random.uniform(.06,.5)) for _ in range(110)]
     def p(u,t):
         for o,k,y,z in D:
             a=(k+t*.33)%1; x=lerp(-1.5,1.5,a); ins=seg(abs(x),.95,.62); o.location=ic.matrix_world@Vector((x,lerp(-.25,y-.13 if abs(x)<.55 else y,ins),lerp(.58,z,ins))); o.data=_icb(ms[min(9,int(a*10))])
@@ -223,7 +223,7 @@ def s_ic():
         return _bm[k]
     return p
 def s_flow():
-    studio(); I,_=impeller(); an(I); I.location=(0,0,.30); casing(DSTEEL(),20,200).location=(0,0,.30); air=emit('air',AIRB,5); D=[(an(ball(.011,air)),random.random(),random.random()*6.283,random.random()) for _ in range(230)]
+    studio(); I,_=impeller(); an(I); I.location=(0,0,.30); casing(DSTEEL(),20,200).location=(0,0,.30); air=emit('air',AIRB,2.2); D=[(an(ball(.011,air)),random.random(),random.random()*6.283,random.random()) for _ in range(230)]
     def p(u,t):
         I.rotation_euler=(0,0,t*6.283*2.3)
         for o,k,a0,r in D:
@@ -235,7 +235,7 @@ def s_flow():
     return p
 def s_drop():
     studio(); top=box('tb',(2.2,1.2,.08),(-.4,0,.9),M('tb',(.05,.055,.06),.6,.4),.01); ic=an(intercooler()); ic.scale=(.7,)*3; I,_=impeller(); I.location=(-.75,0,.94); an(I)
-    def p(u,t): k=seg(t,.35,1.0); f=max(0,t-1.0); ic.location=(lerp(.25,1.05,k*k)+f*.9,0,.94-4.9*f*f*.8); ic.rotation_euler=(0,rad(160*f*f+6*seg(t,.8,1.0)),rad(10)); I.rotation_euler=(0,0,t*12); look((.1,-3.6,1.35),(.0,0,.88),42,(-.3,0,1),7,.003,t)
+    def p(u,t): k=seg(t,.7,1.4); f=max(0,t-1.4); ic.location=(lerp(.25,1.05,k*k)+f*.9,0,.94-4.9*f*f*.8); ic.rotation_euler=(0,rad(160*f*f+6*seg(t,1.2,1.4)),rad(10)); I.rotation_euler=(0,0,t*12); look((.1,-3.6,1.35),(.0,0,.88),42,(-.3,0,1),7,.003,t)
     return p
 def s_xray():
     sc.world.node_tree.nodes['Background'].inputs[1].default_value=.0; bike(True); root.location=(0,0,0); root.rotation_euler=(0,0,rad(112))
@@ -246,7 +246,7 @@ def s_xray():
     for o in bpy.data.objects:
         if o.type in('MESH','CURVE'):
             m=gr if o in RID else gb; o.data.materials.clear(); o.data.materials.append(m)
-    cy.transparent_max_bounces=40; im=emit('im',(1,.20,.02),9); I,_=impeller(im,.0030); I.parent=root; I.location=(0,-.03,.70); I.rotation_euler=(0,0,0); an(I)
+    cy.transparent_max_bounces=40; im=emit('im',(1,.10,.004),3); I,_=impeller(im,.0030); I.parent=root; I.location=(0,-.03,.70); I.rotation_euler=(0,0,0); an(I)
     def p(u,t): I.rotation_euler=(0,0,t*9); I.scale=(.0030*(1+.10*math.sin(t*7)),)*3; k=e(u); q=root.matrix_basis@Vector((0,-.03,.72)); look(Vector((.5,-3.9,1.1)).lerp(Vector((.35,-1.9,1.0)),k),Vector((0,0,.72)).lerp(q+Vector((0,0,.06)),k),42,None,8,.002,t)
     return p
 def s_burst():
@@ -264,29 +264,29 @@ def s_burst():
         look((lerp(.55,.2,u),-2.5+.25*u,1.65),(0,0,.42),46,(0,-.1,.42),7,.003+.03*max(0,1-abs(t-t0-.08)*7),t)
     return p
 def s_case():
-    studio(); I,_=impeller(); I.location=(0,0,.30); an(I); a=an(em('a')); b=an(em('b')); d=DSTEEL(); q=casing(d,0,180); q.parent=a; q=casing(d,180,360); q.parent=b; bt=[an(ball(.035,ALU(),sub=2)) for _ in range(0)]
+    studio(); I,_=impeller(); I.location=(0,0,.30); an(I); a=an(em('a')); b=an(em('b')); d=DSTEEL(); q=casing(d,0,180,True); q.parent=a; q=casing(d,180,360); q.parent=b; bt=[an(ball(.035,ALU(),sub=2)) for _ in range(0)]
     def p(u,t): k=eo(seg(t,.35,1.25)); I.rotation_euler=(0,0,t*5); a.location=(0,1.5*(1-k),.30); b.location=(0,-1.5*(1-k),.30); look((lerp(1.5,.9,e(u)),-2.6,1.7),(0,0,.42),42,(0,0,.45),7,.003+.02*max(0,1-abs(t-1.2)*8),t)
     return p
 def s_valves():
     studio(); st=ALU(); ho=M('inc',(.30,.26,.24),1,.35); V=[]
     for i in range(4):
         v=an(em('v')); x=-.63+i*.42; q=lathe('val',[(0,0),(.155,0),(.165,.025),(.07,.10),(.032,.20),(.030,.50)],ho,48); q.parent=v; q=lathe('stem',[(.030,.50),(.030,1.05),(.05,1.06),(.05,1.11),(0,1.11)],st,48); q.parent=v; V.append((v,x)); lathe('seat',[(.17,.16),(.24,.16),(.24,.24),(.15,.24),(.17,.16)],DSTEEL(),64).location=(x,0,0)
-    f=emit('f',(1,.35,.05),14); D=[(an(ball(.014,f,sub=1)),random.random(),random.randrange(4),random.random()*6.28) for _ in range(90)]; L=area((0,-.2,.02),(0,0,.5),(1.6,.2),30,(1,.3,.05))
+    f=emit('f',(1,.22,.02),4); D=[(an(ball(.014,f,sub=1)),random.random(),random.randrange(4),random.random()*6.28) for _ in range(90)]; L=area((0,-.2,.02),(0,0,.5),(1.6,.2),30,(1,.3,.05))
     def p(u,t):
-        setem(ho,(1,.17,.02),3.5*e(seg(u,0,.5)))
+        setem(ho,(1,.06,.004),1.5*e(seg(u,0,.5)))
         for i,(v,x) in enumerate(V): v.location=(x,0,.13-.10*max(0,math.sin(t*9-(i//2)*1.6)))
         for o,k,i,a in D: q=(k+t*1.3)%1; r=.05+.10*q; o.location=(V[i][1]+r*math.cos(a),r*math.sin(a)-.05,.02+q*.16); o.scale=(max(1e-4,1-q),)*3
         look((lerp(-.7,.5,e(u)),-2.5,.85),(0,0,.52),46,(0,-.1,.35),5,.003,t)
     return p
 def s_gears():
-    studio(); ds=DSTEEL(); al=ALU(); gd=M('gd',(.62,.30,.06),1,.25); X=em('x',loc=(0,0,.72)); X.rotation_euler=(0,rad(90),0); s1=an(em('1',X,(0,-.36,0))); s2=an(em('2',X,(0,.36,0))); T=[(20,28),(23,25),(26,22),(28,20)]; 
+    studio(key=1.7); ds=DSTEEL(); al=ALU(); gd=M('gd',(.62,.30,.06),1,.25); X=em('x',loc=(0,0,.72)); X.rotation_euler=(0,rad(90),0); s1=an(em('1',X,(0,-.36,0))); s2=an(em('2',X,(0,.36,0))); T=[(20,28),(23,25),(26,22),(28,20)]; 
     for s in(s1,s2): q=curve([(0,0,-1.3),(0,0,1.3)],.07,al); q.parent=s
     for i,(a,b) in enumerate(T): z=-.84+i*.56; g=gear(.72*a/(a+b),a,.16,ds,.09); g.parent=s1; g.location=(0,0,z); g=gear(.72*b/(a+b),b,.16,ds,.09); g.parent=s2; g.location=(0,0,z); g.rotation_euler=(0,0,math.pi/b)
     R=[]
     for z in(-.56,.56): r=an(em('r',s2)); q=lathe('dog',[(.09,-.06),(.21,-.06),(.21,-.025),(.17,-.025),(.17,.025),(.21,.025),(.21,.06),(.09,.06),(.09,-.06)],gd,64); q.parent=r; R.append((r,z)); [setattr(x,'parent',r) for x in [box('dg',(.05,.05,.17),(.15*math.cos(k*1.5708),.15*math.sin(k*1.5708),0),gd,.006) for k in range(4)]]
     hz=P.get('hz',1.2)
     def p(u,t):
-        s1.rotation_euler=(0,0,t*4.5); s2.rotation_euler=(0,0,-t*4.5)
+        s1.rotation_euler=(0,0,t*1.3); s2.rotation_euler=(0,0,-t*1.3)
         for i,(r,z) in enumerate(R): k=(t*hz+i*.5)%2; d=1 if k<1 else -1; f=min(1,(k%1)*11); r.location=(0,0,z+.13*lerp(-d,d,f))
         look((lerp(1.1,-.5,e(u)),-2.5,1.75),(0,0,.66),40,(0,-.2,.7),7,.003,t)
     return p

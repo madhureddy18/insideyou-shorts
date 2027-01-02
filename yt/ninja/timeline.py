@@ -28,7 +28,7 @@ S=[]
 def sh(id,start,fn,st,step=1,**p): S.append([id,start,fn,st,step,p])
 B,G,X='bridge','garage','studio'
 sh('a1',0,'side',B); sh('a2',t(1,'any')-.1,'tyre',B); sh('a3',t(1,'even')-.1,'over',B); sh('a3b',t(1,'says')-.1,'chase',B,y=560)
-sh('a4',BO+1.3,'paper','paper',stamps=[['s1.png',5.396,('a',1,'headlight',1),.14,.375,-4,.66],['s2.png',5.33,('a',1,'warranty',1),.16,.14,3,.64],['s3.png',5.735,('a',1,'road',1),.13,-.095,-5,.68]],cams=[[0,[.3,-1.5,1.35],[.10,.20,0],46],[('a',1,'and',1),[-.25,-1.1,1.55],[.05,.02,0],40]])
+sh('a4',BO+1.3,'paper','paper',stamps=[['s1.png',5.396,('a',1,'headlight',1),.14,.375,-4,.66],['s2.png',5.33,('a',1,'warranty',1),.16,.14,3,.64],['s3.png',5.735,('a',1,'allowed',1),.13,-.095,-5,.68]],cams=[[0,[.3,-1.5,1.35],[.10,.20,0],46],[('a',1,'and',1),[-.25,-1.1,1.55],[.05,.02,0],40]])
 sh('a5',t(1,'this',3)-.1,'hero',B,2); sh('a6',t(1,'engineers')-.1,'imp',X,dark=1,spin=[.25,.5],cam=[.5,-1.7,.7,.2,-1.35,.55],lens=58)
 sh('b1',t(2,'inside')-.3,'gopen',G); sh('b2',t(2,'8200')-.5,'bench',G,2,tex='folder.png'); sh('b3',t(2,'started')-.1,'tools',G,2); sh('b4',t(2,'designed')-.3,'bench',G,2,tex='sketch.png')
 sh('b5',t(2,'this')-.2,'silh',G,2); sh('b6',t(2,'acceleration')-.1,'launch',B); sh('b7',t(2,'piece')-.15,'frame',G); sh('b8',t(2,'thin')-.1,'weld',G); sh('b9',t(2,'let')-.2,'frameheat',G)
@@ -38,7 +38,7 @@ sh('d1',t(4,'when')-.2,'squeeze',X); sh('d2',t(4,'pump')-.1,'pump',X); sh('d3',t
 sh('d5',t(4,'cars')-.15,'ic',X); sh('d6',t(4,'on')-.3,'noroom',G); sh('d7',t(4,'asked')-.5,'paper','paper',tex='request.png',stamps=[['no.png',1.42,('a',4,'they',1),.34,.055,-6,.24],['no.png',1.42,('a',4,'said',1),.34,-.195,5,.24],['no.png',1.42,('a',4,'no',2),.34,-.445,-4,.26]],cams=[[0,[.2,-1.1,1.5],[.02,.30,0],42],[('b',4,'they',1,-.35),[.5,-1.55,1.15],[.16,-.16,0],46]])
 J=dict(); sh('e1',t(5,'but')-.3,'jet','jet'); sh('e2',t(5,'makes')-.3,'jet','jet',cam=[3.4,-4.4,1.9,2.9,-3.7,1.85],tg=[1.6,-1.3,1.75],lens=34,hz=1.1); sh('e3',t(5,'idea')-.4,'jet','jet',cam=[-3.0,-5.6,2.6,-.6,-5.9,2.1],tg=[-.4,.0,1.7],lens=36)
 sh('e4',t(5,'piece')-.35,'imp',X,spin=[0,.12],cam=[0,-3.4,.55,0,-1.55,.42]); sh('e5',t(5,'about')-1.6,'imp',X,ball=1,spin=[.05,.05],cam=[.2,-2.7,.75,.5,-2.5,.65],lens=46)
-sh('e6',t(5,'full')-.35,'imp',X,spin=[.3,11],cam=[-.9,-1.9,.8,.1,-1.5,.5]); sh('e7',t(5,'tips')-.3,'imp',X,spin=[1.2,1.2],cam=[.62,-.95,.62,.50,-.80,.56],lens=60,tg=[.22,0,.12],fs=3.2,tilt=40); sh('e8',t(5,'pushes')-.3,'flow',X); sh('e9',t(5,'intercooler')-.5,'drop',X)
+sh('e6',t(5,'full')-.35,'imp',X,spin=[.3,11],cam=[-.9,-1.9,.8,.1,-1.5,.5]); sh('e7',t(5,'tips')-.3,'imp',X,spin=[.3,.3],cam=[.62,-.95,.62,.50,-.80,.56],lens=60,tg=[.22,0,.12],fs=3.2,tilt=40); sh('e8',t(5,'pushes')-.3,'flow',X); sh('e9',t(5,'intercooler')-.5,'drop',X)
 sh('f1',t(6,CH[6][0][0])-.3,'xray','studio2',2); sh('f2',t(6,'so')-.15,'imp',X,dark=1,spin=[2.2,3.5],cam=[0,-1.9,.75,0,-1.2,.55]); sh('f3',t(6,'breaks')-.15,'burst',X,at=.45,slow=.16); sh('f4',t(6,'jet')-.2,'jet','jet',cam=[4.4,-1.0,1.3,3.7,-3.0,2.0],tg=[1.3,-1.0,1.8],lens=32,hz=.8)
 sh('f5',t(6,'piece')-.15,'case',X); sh('f6',t(6,'they')-.15,'burst',X,wire=1,at=.9,slow=.2); sh('f7',t(6,'then')-.15,'burst',X,at=1.5,slow=.42)
 sh('g1',t(7,'but')-.3,'partial',G,2); sh('g2',t(7,'exhaust')-.9,'valves',X); sh('g3',t(7,'gearbox')-1.1,'gears',X); sh('g4',t(7,'where')-.5,'wings',G); sh('g5',t(7,'keep')-.25,'lowfront',B); sh('g6',t(7,'racing')-.9,'tyres',G); sh('g7',t(7,'now',2)-.15,'build',G); sh('g8',t(7,'this')-.3,'done',G,2)

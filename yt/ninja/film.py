@@ -6,7 +6,7 @@ import bpy; from mathutils import Vector,Matrix
 TOUR=P.get('tour')
 if TOUR: KEEP={98,99,100,101}; BODY=(.20,.26,.24); NOWINGS=1
 if SET=='bridge': sys.argv=['x','--','285']; exec(open(B+'bridge.py').read())
-elif SET=='garage': exec(open(B+'garage.py').read())
+elif SET=='garage': exec(open(B+'garage.py').read()); B='/home/claude/h2r/'
 else:
     bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; _s=open(B+'bridge.py').read(); A=B+'assets/'
     exec(_s[_s.index('def pbr('):_s.index("asph=pbr(")]); exec(_s[_s.index('def box('):_s.index('# deck runs')])
@@ -15,7 +15,7 @@ else:
     sc.render.engine='CYCLES'; cy=sc.cycles; cy.use_denoising=True; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.03; cy.max_bounces=6
     sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'
 if SET!='bridge': exec(open(B+'bike.py').read()) if SET!='garage' else None
-else: exec(open(B+'bike.py').read())
+else: exec(open(B+'bike.py').read()); B='/home/claude/h2r/'
 exec(open(B+'rider.py').read())
 random.seed(5); cy=sc.cycles
 ORANGE=(1,.145,.01); rad=math.radians
@@ -120,9 +120,9 @@ def impeller(mat=None,s=.0103):
     R,o=glb('imp',mat or ALU()); R.scale=(s,)*3; 
     for q in o: q.modifiers.new('es','EDGE_SPLIT').split_angle=rad(40); q.data.polygons.foreach_set('use_smooth',[True]*len(q.data.polygons))
     return R,o
-AIRB=(.10,.42,1)
+AIRB=(.03,.26,1)
 def heat(x):  # 0 blue, .6 orange, 1 white-hot
-    a,b,cx=Vector(AIRB),Vector((1,.22,.02)),Vector((1,.75,.45)); return tuple(a.lerp(b,min(1,x/.6)) if x<.6 else b.lerp(cx,(x-.6)/.4))
+    a,b,cx=Vector(AIRB),Vector((1,.16,.01)),Vector((1,.34,.05)); return tuple(a.lerp(b,min(1,x/.6)) if x<.6 else b.lerp(cx,(x-.6)/.4))
 def intercooler():
     R=em('ic'); m1=M('fin',(.55,.56,.58),1,.35); m2=M('tank',(.42,.43,.45),1,.28); o=[]
     for i in range(46): o.append(box('f',(.010,.20,.52),(-.52+i*.0232,0,.30),m1))
@@ -143,7 +143,7 @@ def cylinder_set(nd=150):
     for s in(-1,1):
         v=an(em('v')); q=lathe('val',[(0,0),(.17,0),(.18,.02),(.05,.09),(.026,.16),(.026,.75),(0,.75)],pis,32); q.parent=v; v.location=(s*.23,.05,1.60); V.append(v)
     plug=curve([(0,.05,1.95),(0,.05,1.60)],.035,M('plug',(.8,.8,.78),0,.4))
-    air=emit('air',AIRB,3); D=[]
+    air=emit('air',AIRB,1.5); D=[]
     for i in range(nd):
         r=.43*math.sqrt(random.random()); a=random.random()*6.283; o=an(ball(.021,air,sub=2)); D.append((o,r*math.cos(a),r*math.sin(a),random.random(),random.random()))
     fl=bpy.data.lights.new('fl','POINT'); fl.color=(1,.5,.18); fl.energy=0; fl.shadow_soft_size=.15; lo=bpy.data.objects.new('fl',fl); lo.location=(0,-.1,1.35); sc.collection.objects.link(lo)
@@ -153,7 +153,7 @@ def cylinder_set(nd=150):
         for o,x,y,z,k in D:
             vis=1 if k<fill else 0; o.scale=(vis or 1e-4,)*3; j=.012*(1+3*hot); zz=top+.05+z*(1.56-top-.05); g=seg(fill,k-.0,k+.10) if openv else 1
             o.location=(lerp(-.23,x,g)+j*nz(t,k*50,6),lerp(.05,y,g)+j*nz(t,k*90,7),lerp(1.60,zz,g)+j*nz(t,k*70,6.5))
-        setem(air,heat(hot),3+5*hot); fl.energy=900*flash; setem(fb,(1,.4,.08),40*flash); fo.scale=(max(1e-4,1.7*flash),max(1e-4,1.7*flash),max(1e-4,flash*.55)); fo.location=(0,0,1.45)
+        setem(air,heat(hot),1.5+1.3*hot); fl.energy=900*flash; setem(fb,(1,.4,.08),40*flash); fo.scale=(max(1e-4,1.7*flash),max(1e-4,1.7*flash),max(1e-4,flash*.55)); fo.location=(0,0,1.45)
     return up
 def shards(mat,n=9):
     R,o=impeller(mat); src=o[0]; bpy.context.view_layer.update(); mw=src.matrix_world.copy(); me=src.data; vs=[mw@v.co for v in me.vertices]; S=[([],[],{}) for _ in range(n)]
@@ -167,7 +167,13 @@ def shards(mat,n=9):
     for v,f,_ in S:
         cc=sum(v,Vector())/len(v); o_=an(mesh('sh',[x-cc for x in v],f,mat,True)); o_.location=cc; o_.modifiers.new('es','EDGE_SPLIT').split_angle=rad(35); out.append((o_,cc))
     bpy.data.objects.remove(src); return out
-def casing(mat,a0=0,a1=360): return lathe('case',[(.50,-.02),(.62,.03),(.70,.15),(.66,.28),(.52,.34),(.36,.36),(.30,.44),(.26,.44),(.26,.33),(.44,.29),(.54,.24),(.58,.15),(.53,.07),(.44,.03),(.44,-.02),(.50,-.02)],mat,72,a0,a1)
+def casing(mat,a0=0,a1=360,out=False):
+    o=lathe('case',[(.50,-.02),(.62,.03),(.70,.15),(.66,.28),(.52,.34),(.36,.36),(.30,.44),(.26,.44),(.26,.33),(.44,.29),(.54,.24),(.58,.15),(.53,.07),(.44,.03),(.44,-.02),(.50,-.02)],mat,72,a0,a1)
+    st=ALU()
+    for i in range(16):
+        a=a0+12+i*(a1-a0-24)/15 if a1-a0<360 else i*22.5; q=lathe('bolt',[(0,.05),(.022,.05),(.022,0)],st,6,smooth=False); q.parent=o; q.location=(.60*math.cos(rad(a)),.60*math.sin(rad(a)),.283)
+    if out: q=curve([(.0,.60,.15),(.35,.60,.15),(.62,.60,.17),(.80,.60,.22)],.115,mat); q.parent=o; q=curve([(.80,.60,.22),(.86,.60,.24)],.145,st); q.parent=o
+    return o
 def sparks(n,org,spread,mat):
     L=[]
     for i in range(n): o=an(ball(.006,mat,sub=1)); d=Vector((random.gauss(0,1)*spread[0],random.gauss(0,1)*spread[1],abs(random.gauss(0,1))*spread[2])); L.append((o,d,random.random()))
