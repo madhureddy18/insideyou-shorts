@@ -1,0 +1,288 @@
+== k9:30:30
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b8:29:29
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== k9:100:100
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b8:94:94
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== j4:63:63
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== d6:20:20
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b3:100:100
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== j4:19:19
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== d6:64:64
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b3:30:30
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== j3:89:89
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== g1:24:24
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b4:24:24
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== j3:28:28
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== g1:80:80
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b4:76:76
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== g8:48:48
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== g4:16:16
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b5:112:112
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== g8:14:14
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== g4:52:52
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b5:34:34
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== g7:81:81
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== g6:28:28
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b7:13:13
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== g7:25:25
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== g6:90:90
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b7:43:43
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== k8:47:47
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b9:10:10
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== k8:14:14
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b9:32:32
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== k7:58:58
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== c1:20:20
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== k7:18:18
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== c1:64:64
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== k2:70:70
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== c2:16:16
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b1:15:15
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== k2:22:22
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== c2:56:56
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b1:49:49
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== k1:74:74
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== d4:14:14
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b2:12:12
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== k1:22:22
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== d4:47:47
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+== b2:38:38
+Traceback (most recent call last):
+  File "/home/claude/h2r/film.py", line 19, in <module>
+    exec(open(B+'rider.py').read())
+              ~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
